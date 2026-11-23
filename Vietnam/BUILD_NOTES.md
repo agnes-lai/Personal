@@ -35,6 +35,14 @@ Japan one in the same browser. Key list: `hanoiTripShop_v2`, `hanoiTripPack_v3`,
 | 1 | 4 Dec | **Friday** | Hanoi · sleeper out ~21:00 |
 | 2 | 5 Dec | **Saturday** | Sapa — arrives **06:00** |
 | 3 | 6 Dec | **Sunday** | Sapa · bus back, **assemble 21:30** |
+
+**Sapa plan as settled.** Sat: Fansipan 08:00 (ahead of the 10:00 coach tours),
+Stone Church, **Ô Quý Hồ for lunch** 13:30 (reserve — easier at lunch, and a hot stew
+suits 13:30 better than 18:30), Alpine Coaster 15:00, check in 17:00, dinner loose.
+Sun: Cát Cát 08:30, **Viettrekking brunch 11:30** (ahead of the lunch rush, and the
+funicular passes the window), coffee workshop 14:00–17:00, bags 17:30, bus 21:30.
+**Moana was cut** to make Sunday chill — it lives in the Optional section with a note
+on how to slot it back at 07:00 if the morning is clear.
 | 4 | 7 Dec | **Monday** | Hanoi |
 | 5 | 8 Dec | **Tuesday** | Hanoi · fly 14:50 |
 
@@ -177,6 +185,5 @@ day it doesn't run.
 3. **Sleeper bus boarding points**, both directions. Day 1 ends and Day 3 ends on that
    bus; Days 2 and 4 start wherever it drops you.
 4. **Hanoi hotel for nights 4 and 5** — not booked.
-5. Local dress rental in Sapa has no slot; the idea was to wear it to Moana, but the
-   Cầu Mây shops may not open by 07:00.
+5. Local dress rental has no slot now that Moana is cut. It was the natural pairing.
 6. `links` and `photo` on the 33 To-try rows are deliberately empty — user fills them.
