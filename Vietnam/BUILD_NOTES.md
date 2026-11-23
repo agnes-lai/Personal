@@ -47,6 +47,13 @@ on how to slot it back at 07:00 if the morning is clear.
 | 5 | 8 Dec | **Tuesday** | Hanoi · fly 14:50 |
 
 Flights **KUL→HAN 06:10–08:25**, **HAN→KUL 14:50–19:15**.
+
+**Sleeper bus — HK Buslines.** Out: **4 Dec, 70 Nguyễn Hữu Huân, departs 23:30, be
+there 23:00**, arrives Sapa 06:00. Back: **6 Dec, pickup at Tun Studios 22:05**
+(waiting from 21:30), drops at the same office. **HK will hold bags**, which is what
+makes the Day 1 evening work — collect from Pullman after dinner, drop at the office,
+then walk the Friday streets unencumbered. Recurring review complaint both ways: the
+**air conditioning is set brutally cold** and the vents above the bed don't close.
 Sapa hotel **Tun Studios & Coffee, 125 Thạch Sơn**. Jovie's Hanoi hotel **Pullman, 40 Cát Linh**.
 
 **Two nights are on the sleeper**, so there's no room on the nights of 4 and 6 Dec, and
@@ -182,8 +189,8 @@ day it doesn't run.
 
 1. **Apps Script deployment** — the blocker for all shared sync.
 2. **GitHub Pages** — not enabled. Would give a shareable link and fix the page origin.
-3. **Sleeper bus boarding points**, both directions. Day 1 ends and Day 3 ends on that
-   bus; Days 2 and 4 start wherever it drops you.
-4. **Hanoi hotel for nights 4 and 5** — not booked.
+3. **Which Maison d'Hanoi.** There are two, 15 min apart — **46 Nguyễn Văn Tố** (4.1★,
+   by Train Street) and **35–37 Mã Mây** (3.3★, beside a nightclub, reviewers report
+   music until 4am). Day 4 assumes neither; the row carries both addresses.
 5. Local dress rental has no slot now that Moana is cut. It was the natural pairing.
 6. `links` and `photo` on the 33 To-try rows are deliberately empty — user fills them.
