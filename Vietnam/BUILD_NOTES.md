@@ -83,8 +83,13 @@ details.ref  + summary.sec   → every other section
 ```
 
 ### Sections
-Days 1–5 · Optional (`#opt`) · Money (`#split`) · Pack (`#pack`) ·
-Shopping/To-try (`#shop`) · My notes (`#notes`) · Reference links (`#film`)
+Days 1–5 · Money (`#split`) · Pack (`#pack`) · Shopping/To-try (`#shop`) ·
+My notes (`#notes`) · Reference links (`#film`)
+
+Removed at v16: the **route calculator** (panel, six CSS rules, and 10 kB of Japan
+coordinates in `RC_LOCS`) and the **Optional** section. The cafés that lived in
+Optional — C.O.C Legacy, Loading T, Cộng and Moana — are all in the To-try list with
+hours and map links, so nothing was lost.
 
 The To-try list's internal mode is **`daily`**, not `try`. Souvenirs is `souv`.
 
