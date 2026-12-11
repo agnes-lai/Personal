@@ -1223,6 +1223,19 @@ footer .verfoot{display:block;margin-top:7px;font-weight:700;color:var(--ink);op
   vertical-align:1px;white-space:nowrap}
 .rf-empty{font-size:12.5px;color:var(--mute)}
 
+/* ===== coach legs ===== */
+.bus{border:1px solid var(--line);border-left:4px solid var(--matcha);border-radius:11px;
+  padding:11px 13px;margin:10px 0;background:var(--card)}
+.bus .bh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.bus .bop{font-size:10px;font-weight:900;letter-spacing:.08em;color:#fff;background:var(--matcha);
+  border-radius:4px;padding:1px 7px}
+.bus .brt{font-size:13.5px;font-weight:900;line-height:1.35}
+.bus .bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:7px;margin-top:7px}
+.bus .bkv{border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--paper)}
+.bus .bkv span{display:block;font-size:9.5px;font-weight:900;letter-spacing:.05em;color:var(--mute);text-transform:uppercase}
+.bus .bkv b{font-size:13px}
+.bus .bseat{color:var(--matcha)}
+
 /* ===== collapsible row detail ===== */
 .tl .row .d.fold{cursor:pointer;position:relative;padding-right:20px}
 .tl .row .d.fold:hover{background:rgba(185,138,47,.06);border-radius:6px}
@@ -1687,7 +1700,7 @@ footer .verfoot{display:block;margin-top:7px;font-weight:700;color:var(--ink);op
   <div class="hd">
     <div class="kanjirow">
       <div class="kanji">成都・九寨沟　八日游</div>
-      <span class="verchip" id="verChip" data-zh="v2 <span class=&quot;vd&quot;>更新于 2026年9月24日</span>">v2 <span class="vd">updated 24 Sep 2026</span></span>
+      <span class="verchip" id="verChip" data-zh="v3 <span class=&quot;vd&quot;>更新于 2026年12月11日</span>">v3 <span class="vd">updated 11 Dec 2026</span></span>
     </div>
     <h1 data-zh="成都 + 九寨沟 &lt;span class=&quot;jp&quot;&gt;每日行程指南&lt;/span&gt;">Chengdu + Jiuzhaigou <span class="jp">Day-by-Day Guide</span></h1>
     <p data-zh="2027年1月16–23日 · 吉隆坡出发 4 位大人 · 四天包车走毕棚沟、松潘、九寨沟、都江堰，再加两天成都自由行 — 每天一条时间线，时间和距离都标好">16 – 23 Jan 2027 · 4 adults from KL · four days by private van through Bipenggou, Songpan, Jiuzhaigou and Dujiangyan, then two free days in Chengdu — every day as one timeline with times &amp; distances</p>
@@ -1724,7 +1737,7 @@ footer .verfoot{display:block;margin-top:7px;font-weight:700;color:var(--ink);op
       </div>
       <div class="nv-grp-label" data-zh="行程资料">Trip info</div>
       <div class="nv-grid">
-        <a href="#flights" data-zh="<span>✈</span>航班"><span>✈</span>Flights</a>
+        <a href="#flights" data-zh="<span>🚌</span>巴士 &amp; 航班"><span>🚌</span>Bus &amp; Flight</a>
         <a href="#notes" data-zh="<span>📝</span>我的笔记"><span>📝</span>My notes</a>
         <a href="#film" data-zh="<span>🔗</span>参考链接"><span>🔗</span>Reference links</a>
         <a href="#refs" data-zh="<span>📚</span>参考资料"><span>📚</span>References</a>
@@ -1950,7 +1963,7 @@ footer .verfoot{display:block;margin-top:7px;font-weight:700;color:var(--ink);op
 </details>
 
 <!-- ============ FLIGHTS ============ -->
-<details class="ref"><summary class="sec" id="flights" data-zh="<span class=&quot;g&quot;>✈</span>航班 — 新加坡航空经樟宜"><span class="g">✈</span>Flights — Singapore Airlines via Changi</summary>
+<details class="ref"><summary class="sec" id="flights" data-zh="<span class=&quot;g&quot;>🚌</span>巴士 &amp; 航班 — 怡保 ↔ KLIA ↔ 成都"><span class="g">🚌</span>Bus &amp; Flight — Ipoh ↔ KLIA ↔ Chengdu</summary>
 <div class="info">
   <div class="icard full">
     <div class="fx-book">
@@ -1959,12 +1972,12 @@ footer .verfoot{display:block;margin-top:7px;font-weight:700;color:var(--ink);op
       <div class="fx-kv" data-zh="&lt;span&gt;出票&lt;/span&gt;&lt;b&gt;2026年9月15日 · 网上&lt;/b&gt;"><span>Issued</span><b>15 Sep 2026 · online</b></div>
       <div class="fx-kv" data-zh="&lt;span&gt;票种&lt;/span&gt;&lt;b&gt;经济舱轻便票 · 25 公斤&lt;/b&gt;"><span>Fare</span><b>Economy Lite · 25 kg</b></div>
     </div>
-    <div class="fx-dir" data-zh="🛫 去程 · 1月15日 周五 → 16日 周六 · 转机 1 次 · 8小时55分">🛫 Outbound · Fri 15 → Sat 16 Jan · 1 stop · 8h55m</div>
+    <div data-zh="<div class=&quot;fx-dir&quot;>🚌 去机场的巴士 · 1月15日 周五</div>"><div class="fx-dir">🚌 Coach to the airport · Fri 15 Jan</div></div><div data-zh="<div class=&quot;bus&quot;><div class=&quot;bh&quot;><span class=&quot;bop&quot;>YOYO</span><span class=&quot;brt&quot;>怡保 · Meru Raya 车站 &rarr; <b>KLIA 第2航庭</b></span></div><div class=&quot;bgrid&quot;><div class=&quot;bkv&quot;><span>日期</span><b class=&quot;&quot;>2027年1月15日 周五</b></div><div class=&quot;bkv&quot;><span>开车</span><b class=&quot;&quot;>14:00</b></div><div class=&quot;bkv&quot;><span>报到</span><b class=&quot;&quot;>13:30</b></div><div class=&quot;bkv&quot;><span>座位</span><b class=&quot;bseat&quot;>5A · 5B · 5C</b></div><div class=&quot;bkv&quot;><span>票价</span><b class=&quot;&quot;>每人 MYR 49.00</b></div></div></div>"><div class="bus"><div class="bh"><span class="bop">YOYO</span><span class="brt">Ipoh · Terminal Meru Raya &rarr; <b>KLIA Terminal 2</b></span></div><div class="bgrid"><div class="bkv"><span>Date</span><b class="">Fri 15 Jan 2027</b></div><div class="bkv"><span>Departs</span><b class="">14:00</b></div><div class="bkv"><span>Check in</span><b class="">13:30</b></div><div class="bkv"><span>Seats</span><b class="bseat">5A · 5B · 5C</b></div><div class="bkv"><span>Fare</span><b class="">MYR 49.00 each</b></div></div></div></div><div data-zh="<div class=&quot;warn&quot;><b>⚠ 巴士停 KLIA2，但航班从 KLIA1 起飞。</b>SQ8505 从 <b>KUL 第1航庭</b> 22:00 起飞，而长途巴士终点是<b>第2航庭</b>。两个航庭是分开的楼，相距约 2 公里 — 坐 <b>KLIA Transit 快铁</b>（约 3 分钟，大约 RM2）或免费的航庭接驳巴士。时间很宽裕：14:00 从怡保出发，大概 18:00 到 KLIA2，距起飞还有四小时。只是别一下车就以为到了。</div>"><div class="warn"><b>⚠ The bus drops you at KLIA2. Your flight leaves from KLIA1.</b> SQ8505 departs <b>KUL Terminal 1</b> at 22:00, but the coach terminates at <b>Terminal 2</b>. They are separate buildings about 2 km apart — take the <b>KLIA Transit train</b> (about 3 minutes, roughly RM2) or the free inter-terminal shuttle bus. You have plenty of slack: leaving Ipoh at 14:00 puts you at KLIA2 by about 18:00, four hours before the flight. Just do not walk out of the coach assuming you have arrived.</div></div><div class="fx-dir" data-zh="🛫 去程 · 1月15日 周五 → 16日 周六 · 转机 1 次 · 8小时55分">🛫 Outbound · Fri 15 → Sat 16 Jan · 1 stop · 8h55m</div>
     <div class="fx-leg"><div class="fx-top"><span class="fx-no">SQ8505</span><span class="fx-op"><span data-zh="酷航 Scoot 执飞">operated by Scoot</span></span></div><div class="fx-route"><div class="fx-end"><div class="fx-code">KUL</div><div class="fx-time">22:00</div><div class="fx-city">Kuala Lumpur · T1</div><div class="fx-date" data-zh="1月15日 周五">Fri 15 Jan</div></div><div class="fx-mid"><span class="fx-dur">1h20m</span><span class="fx-line"><i>✈</i></span></div><div class="fx-end r"><div class="fx-code">SIN</div><div class="fx-time">23:20</div><div class="fx-city">Singapore · T1</div><div class="fx-date" data-zh="1月15日 周五">Fri 15 Jan</div></div></div><div class="fx-meta">Boeing 787-8 · Economy (V)</div></div><div class="fx-lay" data-zh="⏱ 樟宜转机 &lt;b&gt;2小时50分&lt;/b&gt; · T1 → &lt;b&gt;T3&lt;/b&gt;（禁区内 Skytrain）· 不过移民局 · 登机口安检">⏱ Layover <b>2h50m</b> at Changi · T1 → <b>T3</b> by airside Skytrain · no immigration · security at the gate</div><div class="fx-leg"><div class="fx-top"><span class="fx-no">SQ846</span><span class="fx-op"><span data-zh="新加坡航空">Singapore Airlines</span></span></div><div class="fx-route"><div class="fx-end"><div class="fx-code">SIN</div><div class="fx-time">02:10</div><div class="fx-city">Singapore · T3</div><div class="fx-date" data-zh="1月16日 周六">Sat 16 Jan</div></div><div class="fx-mid"><span class="fx-dur">4h45m</span><span class="fx-line"><i>✈</i></span></div><div class="fx-end r"><div class="fx-code">TFU</div><div class="fx-time">06:55</div><div class="fx-city">Chengdu Tianfu · T1</div><div class="fx-date" data-zh="1月16日 周六">Sat 16 Jan</div></div></div><div class="fx-meta">Boeing 787-10 · Economy (V)</div></div>
     <div class="fx-dir" data-zh="🛬 回程 · 1月23日 周六 · 转机 1 次 · 9小时40分">🛬 Return · Sat 23 Jan · 1 stop · 9h40m</div>
     <div class="fx-leg"><div class="fx-top"><span class="fx-no">SQ847</span><span class="fx-op"><span data-zh="新加坡航空">Singapore Airlines</span></span></div><div class="fx-route"><div class="fx-end"><div class="fx-code">TFU</div><div class="fx-time">10:00</div><div class="fx-city">Chengdu Tianfu · T1</div><div class="fx-date" data-zh="1月23日 周六">Sat 23 Jan</div></div><div class="fx-mid"><span class="fx-dur">5h10m</span><span class="fx-line"><i>✈</i></span></div><div class="fx-end r"><div class="fx-code">SIN</div><div class="fx-time">15:10</div><div class="fx-city">Singapore · Changi</div><div class="fx-date" data-zh="1月23日 周六">Sat 23 Jan</div></div></div><div class="fx-meta">Boeing 787-10 · Economy (K)</div></div><div class="fx-lay" data-zh="⏱ 樟宜转机 &lt;b&gt;3小时20分&lt;/b&gt; · 转去 &lt;b&gt;T2&lt;/b&gt; · 有时间逛免税店">⏱ Layover <b>3h20m</b> at Changi · transfer to <b>T2</b> · time for duty-free</div><div class="fx-leg"><div class="fx-top"><span class="fx-no">SQ126</span><span class="fx-op"><span data-zh="新加坡航空">Singapore Airlines</span></span></div><div class="fx-route"><div class="fx-end"><div class="fx-code">SIN</div><div class="fx-time">18:30</div><div class="fx-city">Singapore · T2</div><div class="fx-date" data-zh="1月23日 周六">Sat 23 Jan</div></div><div class="fx-mid"><span class="fx-dur">1h10m</span><span class="fx-line"><i>✈</i></span></div><div class="fx-end r"><div class="fx-code">KUL</div><div class="fx-time">19:40</div><div class="fx-city">Kuala Lumpur · T1</div><div class="fx-date" data-zh="1月23日 周六">Sat 23 Jan</div></div></div><div class="fx-meta">Airbus A350-900 · Economy (K)</div></div>
   </div>
-  <div class="icard"><h4 data-zh="🎫 票价条件">🎫 Fare conditions</h4>
+  <div data-zh="<div class=&quot;fx-dir&quot;>🚌 回家的巴士 · 1月23日 周六</div>"><div class="fx-dir">🚌 Coach home · Sat 23 Jan</div></div><div data-zh="<div class=&quot;note&quot;><b>回程比看起来赶。</b>SQ126 <b>19:40 降落 KUL 第1航庭</b>，巴士 <b>21:10 报到</b>，同一个航庭 — 不用转场，但只有 <b>90 分钟</b>过入境和拿行李。航班一延误，最先出问题的就是这段。</div>"><div class="note"><b>Coming home is tighter than it looks.</b> SQ126 lands at <b>KUL Terminal 1 at 19:40</b> and the coach checks in at <b>21:10</b>, same terminal — so no transfer, but only <b>90 minutes</b> for immigration and baggage. If the flight slips, that is the first thing to go.</div></div><div data-zh="<div class=&quot;bus&quot;><div class=&quot;bh&quot;><span class=&quot;bop&quot;>YOYO</span><span class=&quot;brt&quot;><b>KLIA 第1航庭</b> &rarr; 怡保 · Meru Raya 车站</span></div><div class=&quot;bgrid&quot;><div class=&quot;bkv&quot;><span>日期</span><b class=&quot;&quot;>2027年1月23日 周六</b></div><div class=&quot;bkv&quot;><span>开车</span><b class=&quot;&quot;>21:40</b></div><div class=&quot;bkv&quot;><span>报到</span><b class=&quot;&quot;>21:10</b></div><div class=&quot;bkv&quot;><span>订单号</span><b class=&quot;&quot;>PR01870516</b></div><div class=&quot;bkv&quot;><span>月台</span><b class=&quot;&quot;>KLIA — 看票上红章</b></div></div></div>"><div class="bus"><div class="bh"><span class="bop">YOYO</span><span class="brt"><b>KLIA Terminal 1</b> &rarr; Ipoh · Terminal Meru Raya</span></div><div class="bgrid"><div class="bkv"><span>Date</span><b class="">Sat 23 Jan 2027</b></div><div class="bkv"><span>Departs</span><b class="">21:40</b></div><div class="bkv"><span>Check in</span><b class="">21:10</b></div><div class="bkv"><span>Booking</span><b class="">PR01870516</b></div><div class="bkv"><span>Platform</span><b class="">KLIA — see the stamp</b></div></div></div></div><div class="icard"><h4 data-zh="🎫 票价条件">🎫 Fare conditions</h4>
     <ul><li data-zh="💺 票种：&lt;b&gt;经济舱轻便票&lt;/b&gt; — &lt;b&gt;不能取消&lt;/b&gt;、&lt;b&gt;不能改期&lt;/b&gt;、不能用里程升舱">💺 Fare: <b>Economy Lite</b> — cancellation <b>not allowed</b>, booking changes <b>not allowed</b>, no upgrade with miles</li><li data-zh="🧳 托运行李每人 &lt;b&gt;25 公斤&lt;/b&gt;（来回都是）">🧳 Checked baggage <b>25 kg</b> per person (both directions)</li><li data-zh="🪑 选座：新航航段&lt;b&gt;要付费&lt;/b&gt;；吉隆坡–新加坡（酷航执飞）显示「资料不详」— 在 App 里看">🪑 Seat selection: <b>chargeable</b> on SQ legs; KUL–SIN (Scoot-operated) shows ‘information unavailable’ — check in the app</li><li data-zh="🍱 新航航段有餐；1小时20分的酷航航段不含餐">🍱 Meals on the SQ legs; the 1h20m Scoot hop has none included</li><li data-zh="🎁 可累积 &lt;b&gt;50%&lt;/b&gt; KrisFlyer 里程">🎁 Earns <b>50%</b> KrisFlyer miles</li><li data-zh="🕐 马来西亚、新加坡、中国都是 &lt;b&gt;UTC+8&lt;/b&gt; — 没有时差，不用调表">🕐 Malaysia, Singapore and China are all on <b>UTC+8</b> — no jet lag, no watch changes</li></ul></div>
   <div class="icard"><h4 data-zh="👥 旅客 &amp;amp; 电子机票号">👥 Travellers &amp; e-tickets</h4>
     <table class="kb fx-tbl"><tr data-zh="<th>#</th><th>姓名</th><th>电子机票号</th>"><th>#</th><th>Name</th><th>E-ticket</th></tr><tr><td>1</td><td><b>Miss Kar Wai LAI</b></td><td>618-2481486273</td></tr><tr><td>2</td><td class="fx-blank" data-zh="写在这里：____________">write here: ____________</td><td class="fx-blank">618-__________</td></tr><tr><td>3</td><td class="fx-blank" data-zh="写在这里：____________">write here: ____________</td><td class="fx-blank">618-__________</td></tr><tr><td>4</td><td class="fx-blank" data-zh="写在这里：____________">write here: ____________</td><td class="fx-blank">618-__________</td></tr></table>
@@ -2164,7 +2177,7 @@ footer .verfoot{display:block;margin-top:7px;font-weight:700;color:var(--ink);op
 </div>
 </details>
 
-<footer data-zh="为你们 2027年1月16–23日的成都 + 九寨沟之旅而做 · 营业时间、价格和车程是 2026年9月核对的冬季一般情况 — 门票和末班车时间请当天再确认；海关额度只是摘要，最终以海关人员为准。&lt;span class=&quot;verfoot&quot; id=&quot;verFoot&quot;&gt;指南版本 &lt;b&gt;v1&lt;/b&gt; · 更新于 2026年9月24日&lt;/span&gt;">Built for your 16–23 Jan 2027 Chengdu + Jiuzhaigou trip · opening hours, prices and road times are typical winter figures checked Sep 2026 — confirm tickets and last-bus times on the day; customs allowances are a summary, the officer has the final word. <span class="verfoot" id="verFoot">Guide version <b>v2</b> · updated 24 Sep 2026</span></footer>
+<footer data-zh="为你们 2027年1月16–23日的成都 + 九寨沟之旅而做 · 营业时间、价格和车程是 2026年9月核对的冬季一般情况 — 门票和末班车时间请当天再确认；海关额度只是摘要，最终以海关人员为准。&lt;span class=&quot;verfoot&quot; id=&quot;verFoot&quot;&gt;指南版本 &lt;b&gt;v1&lt;/b&gt; · 更新于 2026年12月11日&lt;/span&gt;">Built for your 16–23 Jan 2027 Chengdu + Jiuzhaigou trip · opening hours, prices and road times are typical winter figures checked Sep 2026 — confirm tickets and last-bus times on the day; customs allowances are a summary, the officer has the final word. <span class="verfoot" id="verFoot">Guide version <b>v3</b> · updated 11 Dec 2026</span></footer>
 
 
 <script>
@@ -4808,8 +4821,8 @@ document.addEventListener("click", function(){ if(slSkipOpen){ slSkipOpen = null
 /* Single source of truth for the version shown on the page. Bump these two and
    both the header chip and the footer line follow. The values are also written
    into the HTML above, so the version still shows if scripts don't run. */
-var GUIDE_VERSION = "v2";
-var GUIDE_UPDATED = {en: "24 Sep 2026", zh: "2026年9月24日"};
+var GUIDE_VERSION = "v3";
+var GUIDE_UPDATED = {en: "11 Dec 2026", zh: "2026年12月11日"};
 (function(){
   function paint(){
     var zh = (typeof LANG !== "undefined" && LANG === "zh");
