@@ -241,8 +241,29 @@ var ZH = {
   "One of these pins is approximate — the live-route buttons are exact.":"其中一个坐标是大约位置 — 实时路线按钮才是精确的。",
   "Open live route in Amap (高德)":"用高德地图打开实时路线",
   "Google Maps (needs roaming data)":"Google 地图（要漫游数据）",
-  "Method: straight-line distance × 1.3 street factor · walk 75 m/min · car ~18 km/h in city traffic · taxi meter ¥9 first 2 km then ~¥1.9/km (DiDi shows the exact price before you book) · Metro fare by Chengdu’s distance table. Every pair is computed directly — never a sum of in-between stops.":"算法：直线距离 × 1.3 街道系数 · 步行 75 米/分 · 市区车速约 18 km/h · 出租车起步 ¥9（2 公里）之后约 ¥1.9/公里（滴滴下单前会显示准确价格）· 地铁票价按成都里程表。每两点都直接计算 — 不是把中间各段加起来。"
-};
+  "Method: straight-line distance × 1.3 street factor · walk 75 m/min · car ~18 km/h in city traffic · taxi meter ¥9 first 2 km then ~¥1.9/km (DiDi shows the exact price before you book) · Metro fare by Chengdu’s distance table. Every pair is computed directly — never a sum of in-between stops.":"算法：直线距离 × 1.3 街道系数 · 步行 75 米/分 · 市区车速约 18 km/h · 出租车起步 ¥9（2 公里）之后约 ¥1.9/公里（滴滴下单前会显示准确价格）· 地铁票价按成都里程表。每两点都直接计算 — 不是把中间各段加起来。",
+  "Who’s on this trip:":"谁在这趟行程：",
+  "add a name":"加个名字",
+  "Add":"加",
+  "Twelve is plenty.":"十二个够多了。",
+  "That name is already on the list.":"这个名字已经在单上了。",
+  "Remove":"移除",
+  "item(s) still mark them as skipping — those marks go too.":"项还标着 TA 不吃 — 那些标记也会一并删掉。",
+  "Google Maps link":"谷歌地图链接",
+  "paste the Google Maps link":"贴谷歌地图链接",
+  "Open":"打开",
+  "Map":"地图",
+  "Opening hours":"营业时间",
+  "e.g. 06:00–14:00, closed Mon":"例如 06:00–14:00，周一休",
+  "Photo":"图片",
+  "https://... or paste a screenshot here":"https://... 或直接粘贴截图",
+  "pasted image":"已粘贴的图",
+  "working…":"处理中…",
+  "That image is too big even after shrinking. Try a smaller crop.":"这张图压缩后还是太大。裁小一点再试。",
+  "To skip — nobody is having this":"要跳过 — 没人要吃",
+  "Total spent":"总支出",
+  "reimbursed":"别人会还",
+  "actually yours":"自己花的"};
 
 function T(s){
   if(LANG !== "zh") return s;
@@ -1202,6 +1223,198 @@ footer .verfoot{display:block;margin-top:7px;font-weight:700;color:var(--ink);op
   vertical-align:1px;white-space:nowrap}
 .rf-empty{font-size:12.5px;color:var(--mute)}
 
+/* ===== collapsible row detail ===== */
+.tl .row .d.fold{cursor:pointer;position:relative;padding-right:20px}
+.tl .row .d.fold:hover{background:rgba(185,138,47,.06);border-radius:6px}
+[data-theme="dark"] .tl .row .d.fold:hover{background:rgba(220,178,84,.08)}
+.rdet{display:none}
+.tl .row.ropen .rdet{display:block}
+.rtog{position:absolute;top:1px;right:0;font-size:10px;color:var(--mute);
+  transition:transform .15s;line-height:1;user-select:none}
+.tl .row.ropen .rtog{transform:rotate(180deg)}
+.rmore{display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:.03em;
+  color:var(--mute);background:var(--paper);border:1px solid var(--line);
+  border-radius:20px;padding:0 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.tl .row.ropen .rmore{display:none}
+.tl .row .d.fold:hover .rmore{border-color:var(--gold);color:var(--gold)}
+.foldbar{display:flex;gap:6px;justify-content:flex-end;margin:0 0 6px}
+.foldbar button{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:3px 11px;font-family:inherit;font-size:10.5px;font-weight:700;color:var(--mute);cursor:pointer}
+.foldbar button:hover{border-color:var(--gold);color:var(--gold)}
+
+
+/* ===== My notes ===== */
+.nt-new{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--card);margin-bottom:11px}
+.nt-new input,.nt-new textarea{width:100%;border:none;background:transparent;font-family:inherit;
+  color:var(--ink);padding:4px 2px;resize:vertical}
+.nt-new input{font-size:14px;font-weight:900}
+.nt-new textarea{font-size:13px;line-height:1.55;border-top:1px dashed var(--line);margin-top:4px;padding-top:7px}
+.nt-new input:focus,.nt-new textarea:focus{outline:none}
+.nt-opts{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.nt-dots{display:flex;gap:6px;flex:1;min-width:0;flex-wrap:wrap}
+.nt-dot{width:19px;height:19px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+.nt-dot.on{border-color:var(--ink);transform:scale(1.12)}
+.nt-pin-toggle{background:var(--paper);border:1px solid var(--line);border-radius:8px;
+  padding:4px 9px;font-size:13px;cursor:pointer;opacity:.4;filter:grayscale(1)}
+.nt-pin-toggle.on{opacity:1;filter:none;background:var(--goldbg);border-color:var(--gold)}
+.nt-add{border:none;border-radius:8px;padding:7px 15px;background:var(--night);color:#fff;
+  font-family:inherit;font-weight:900;font-size:12.5px;cursor:pointer}
+.nt-bar{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.nt-bar input{flex:1;min-width:0;padding:7px 11px;border:1px solid var(--line);border-radius:20px;
+  font-family:inherit;font-size:12.5px;background:var(--card);color:var(--ink)}
+.nt-count{font-size:11px;color:var(--mute);font-weight:700;flex:0 0 auto}
+.nt-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.nt-grid{grid-template-columns:1fr 1fr}}
+.nt-card{position:relative;border-radius:12px;padding:12px 13px 11px;border:1px solid var(--line);
+  border-left-width:5px;background:var(--card);box-shadow:0 1px 2px rgba(20,25,40,.05)}
+.nt-card.pin{box-shadow:0 2px 8px rgba(20,25,40,.12)}
+.nt-card .nt-t{font-size:14px;font-weight:900;line-height:1.35;padding-right:46px;word-break:break-word}
+.nt-card .nt-b{font-size:13px;line-height:1.6;margin-top:5px;white-space:pre-wrap;word-break:break-word}
+.nt-card .nt-meta{font-size:10.5px;color:var(--mute);margin-top:9px;display:flex;
+  justify-content:space-between;align-items:center;gap:8px}
+.nt-acts{position:absolute;top:9px;right:10px;display:flex;gap:3px}
+.nt-acts button{background:none;border:none;cursor:pointer;font-size:13px;padding:2px 4px;
+  border-radius:6px;opacity:.45;line-height:1}
+.nt-acts button:hover{opacity:1;background:var(--paper)}
+.nt-acts button.on{opacity:1}
+.nt-card .nt-edit{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--paper);
+  font-family:inherit;font-size:13px;line-height:1.55;color:var(--ink);padding:7px 9px;resize:vertical}
+.nt-empty{grid-column:1/-1;text-align:center;color:var(--mute);font-size:12.5px;
+  border:1px dashed var(--line);border-radius:12px;padding:22px 14px;line-height:1.6}
+
+/* ===== Reels ===== */
+.rl-link{flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--tx7);text-decoration:none;
+  background:var(--bg25);border:1px solid var(--bd20);border-radius:7px;padding:4px 9px;white-space:nowrap}
+.rl-link:hover{background:var(--bg26)}
+.rl-head{flex-wrap:nowrap;gap:7px}
+.rl-head h4{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.rl-card .pl-tick{padding:4px 8px}
+@media (max-width:400px){
+  .rl-link{padding:4px 7px;font-size:11px}
+  .rl-card .pl-tick{font-size:10.5px;padding:4px 7px}
+}
+.rl-add{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.rl-add input{flex:1 1 130px;min-width:0;padding:7px 10px;border:1px dashed var(--line);border-radius:8px;
+  font-family:inherit;font-size:12.5px;background:transparent}
+.rl-add input:focus{outline:none;border-style:solid;border-color:var(--gold);background:var(--bg5)}
+.rl-add button{flex:0 0 auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 14px;
+  font-family:inherit;font-size:12px;font-weight:900;cursor:pointer}
+.rl-add button:hover{background:var(--night);border-color:var(--night);color:var(--tx1)}
+
+/* Timeline cells must be allowed to shrink, or a nowrap pill silently
+   pushes the row past the card edge and the text gets clipped. */
+.tl .row{min-width:0}
+.tl .row>.d,.tl .row>.t{min-width:0}
+.tl .row .d{overflow-wrap:anywhere}
+.dist,.chain{white-space:normal}
+
+
+/* ===== My spending ===== */
+.my-sec{border-top:1px dashed var(--line);margin:12px 0;padding-top:11px}
+.my-sec:first-of-type{border-top:none;margin-top:0;padding-top:0}
+.my-h{font-weight:900;font-size:13px;margin-bottom:7px}
+.my-form{display:grid;gap:8px}
+.my-form input,.my-form select{width:100%;padding:7px 10px;border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13px;color:var(--ink);background:var(--card);min-width:0}
+.my-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.my-go{border:none;border-radius:8px;padding:9px;font-family:inherit;font-weight:900;
+  font-size:13px;cursor:pointer;color:#fff}
+.my-go.in{background:var(--matcha)} .my-go.out{background:var(--red)}
+.my-rate,.my-calc{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;flex-wrap:wrap}
+.my-rate input,.my-calc input{flex:1 1 90px;min-width:0;padding:7px 10px;border:1px solid var(--line);
+  border-radius:8px;font-family:inherit;font-size:13px;color:var(--ink);background:var(--card)}
+.my-calcout{margin-top:7px;font-size:13px}
+.my-calcout .my-big{font-size:19px;color:var(--matcha)}
+.my-card{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:var(--card)}
+.my-big{font-size:21px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--matcha)}
+.my-big.neg{color:var(--red)}
+.my-big span{display:block;font-size:11px;font-weight:700;color:var(--mute);letter-spacing:0;margin-top:2px}
+.my-sub{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0}
+.my-note{font-size:11.5px;color:var(--mute);line-height:1.5;margin-top:6px}
+.my-warn{background:#fdf1ef;border:1px solid #f0c9c4;color:#a8291f;border-radius:8px;
+  padding:7px 9px;font-size:11.5px;line-height:1.45;margin-top:8px}
+[data-theme="dark"] .my-warn{background:#331d1a;border-color:#5a2f29;color:#ff9a8f}
+.my-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.my-tbl th,.my-tbl td{padding:6px 5px;text-align:right;border-bottom:1px solid var(--line);
+  font-variant-numeric:tabular-nums}
+.my-tbl th:first-child,.my-tbl td:first-child{text-align:left;font-variant-numeric:normal}
+.my-tbl th{font-size:9.5px;font-weight:900;letter-spacing:.05em;color:var(--mute);text-transform:uppercase}
+.my-over{color:var(--red);font-weight:900} .my-ok{color:var(--matcha);font-weight:900}
+.my-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;
+  padding:8px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.my-l{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.my-r{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.my-tag{flex:0 0 auto;font-size:9px;font-weight:900;border-radius:5px;padding:2px 6px;margin-top:2px}
+.my-tag.in{background:var(--kon);border:1px solid var(--konline);color:#14512c}
+.my-tag.cash{background:var(--goldbg);border:1px solid var(--gold);color:#8a6412}
+.my-tag.wise{background:#eaf1fb;border:1px solid #b9cdea;color:#1a56a8}
+[data-theme="dark"] .my-tag.wise{background:#16233a;border-color:#2b3c60;color:#8fb8ff}
+.my-amt{font-weight:900;font-variant-numeric:tabular-nums}
+.my-amt.in{color:var(--matcha)} .my-amt.out{color:var(--red)}
+.my-sm{font-size:11px;color:var(--mute);margin-top:2px}
+.my-rem{font-size:11.5px;font-style:italic;color:#8a6412;margin-top:2px}
+[data-theme="dark"] .my-rem{color:#e3bd63}
+.my-dg{font-size:9px;font-weight:900;background:var(--night);color:#fff;border-radius:4px;padding:1px 5px}
+.my-x{cursor:pointer;color:#cdd2da;font-weight:900;font-size:15px;padding:0 2px;line-height:1}
+.my-x:hover{color:var(--red)}
+
+
+/* ===== trip roster editor ===== */
+.pp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;
+  padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pp-lab{font-size:11.5px;font-weight:900;color:var(--mute);margin-right:2px}
+.pp-chip{display:inline-flex;align-items:center;gap:4px;background:var(--goldbg);
+  border:1px solid var(--line);border-radius:20px;padding:3px 5px 3px 10px;font-size:12.5px;font-weight:700}
+.pp-chip button{border:none;background:none;color:#c2c7d2;font-size:14px;line-height:1;
+  cursor:pointer;padding:0 3px;font-family:inherit}
+.pp-chip button:hover{color:var(--red)}
+.pp-add{display:inline-flex;gap:5px;align-items:center}
+.pp-add input{width:104px;border:1px solid var(--line);border-radius:7px;padding:4px 8px;
+  font-family:inherit;font-size:12.5px;background:var(--paper);color:var(--ink)}
+.pp-add input:focus{outline:none;border-color:var(--gold)}
+.pp-add button{border:none;border-radius:7px;padding:5px 11px;background:var(--night);color:#fff;
+  font-family:inherit;font-weight:900;font-size:12px;cursor:pointer}
+
+.sl-f-map span{display:flex;align-items:center;gap:8px}
+.sl-mapgo{font-size:10.5px;font-weight:900;color:var(--blue);text-decoration:none;
+  border:1px solid var(--line);border-radius:20px;padding:1px 8px;white-space:nowrap}
+.sl-mapgo:hover{border-color:var(--blue);background:#eaf1fb}
+[data-theme="dark"] .sl-mapgo:hover{background:#16233a}
+
+.sl-chip-hrs{color:var(--matcha);border-color:var(--konline);background:var(--kon)}
+[data-theme="dark"] .sl-chip-hrs{color:#7fd0a3}
+
+.sl-f-photo span{display:flex;align-items:center;gap:8px}
+.sl-photo-tag{font-size:10.5px;font-weight:900;color:var(--matcha);
+  border:1px solid var(--konline);background:var(--kon);border-radius:20px;padding:1px 8px;white-space:nowrap}
+
+.my-tbl tr.my-tot td{border-top:2px solid var(--line);font-weight:900;padding-top:8px}
+.my-tbl tr.my-sub td{font-size:11.5px;color:var(--mute);padding-top:2px;padding-bottom:2px}
+.my-tbl tr.my-sub td:last-child,.my-tbl tr.my-tot td:last-child{white-space:nowrap}
+.my-tbl tr.my-sub td:first-child{padding-left:10px}
+.my-eq{display:block;font-size:11px;color:var(--mute);font-weight:400;margin-top:1px}
+
+.sl-f-map span{display:flex;align-items:center;gap:8px}
+.sl-mapgo{font-size:10.5px;font-weight:900;color:var(--blue);text-decoration:none;
+  border:1px solid var(--line);border-radius:20px;padding:1px 8px;white-space:nowrap}
+.sl-mapgo:hover{border-color:var(--blue);background:#eaf1fb}
+[data-theme="dark"] .sl-mapgo:hover{background:#16233a}
+.sl-chip-hrs{color:var(--matcha);border-color:var(--konline);background:var(--kon)}
+[data-theme="dark"] .sl-chip-hrs{color:#7fd0a3}
+.sl-f-photo span{display:flex;align-items:center;gap:8px}
+.sl-photo-tag{font-size:10.5px;font-weight:900;color:var(--matcha);
+  border:1px solid var(--konline);background:var(--kon);border-radius:20px;padding:1px 8px;white-space:nowrap}
+
+.my-tbl tr.my-tot td{border-top:2px solid var(--line);font-weight:900;padding-top:8px}
+.my-tbl tr.my-sub td{font-size:11.5px;color:var(--mute);padding-top:2px;padding-bottom:2px}
+.my-tbl tr.my-sub td:last-child,.my-tbl tr.my-tot td:last-child{white-space:nowrap}
+.my-tbl tr.my-sub td:first-child{padding-left:10px}
+.my-eq{display:block;font-size:11px;color:var(--mute);font-weight:400;margin-top:1px}
+
+.sl-skipline.all{margin-top:6px}
+.sl-skipall{display:inline-block;font-size:12px;font-weight:900;color:#fff;background:var(--red);
+  border-radius:20px;padding:3px 11px}
+
 /* ===== theme palette (generated: light keeps the original colours) ===== */
 :root{
   --bd1:#b9c2cf;
@@ -1474,7 +1687,7 @@ footer .verfoot{display:block;margin-top:7px;font-weight:700;color:var(--ink);op
   <div class="hd">
     <div class="kanjirow">
       <div class="kanji">成都・九寨沟　八日游</div>
-      <span class="verchip" id="verChip" data-zh="v1 <span class=&quot;vd&quot;>更新于 2026年9月24日</span>">v1 <span class="vd">updated 24 Sep 2026</span></span>
+      <span class="verchip" id="verChip" data-zh="v2 <span class=&quot;vd&quot;>更新于 2026年9月24日</span>">v2 <span class="vd">updated 24 Sep 2026</span></span>
     </div>
     <h1 data-zh="成都 + 九寨沟 &lt;span class=&quot;jp&quot;&gt;每日行程指南&lt;/span&gt;">Chengdu + Jiuzhaigou <span class="jp">Day-by-Day Guide</span></h1>
     <p data-zh="2027年1月16–23日 · 吉隆坡出发 4 位大人 · 四天包车走毕棚沟、松潘、九寨沟、都江堰，再加两天成都自由行 — 每天一条时间线，时间和距离都标好">16 – 23 Jan 2027 · 4 adults from KL · four days by private van through Bipenggou, Songpan, Jiuzhaigou and Dujiangyan, then two free days in Chengdu — every day as one timeline with times &amp; distances</p>
@@ -1512,6 +1725,8 @@ footer .verfoot{display:block;margin-top:7px;font-weight:700;color:var(--ink);op
       <div class="nv-grp-label" data-zh="行程资料">Trip info</div>
       <div class="nv-grid">
         <a href="#flights" data-zh="<span>✈</span>航班"><span>✈</span>Flights</a>
+        <a href="#notes" data-zh="<span>📝</span>我的笔记"><span>📝</span>My notes</a>
+        <a href="#film" data-zh="<span>🔗</span>参考链接"><span>🔗</span>Reference links</a>
         <a href="#refs" data-zh="<span>📚</span>参考资料"><span>📚</span>References</a>
       </div>
       <div class="nv-grp-label" data-zh="交通 &amp; 规矩">Getting around &amp; rules</div>
@@ -1770,7 +1985,7 @@ footer .verfoot{display:block;margin-top:7px;font-weight:700;color:var(--ink);op
   <div class="icard full">
     <p style="font-size:12.5px;color:var(--mute);margin-bottom:10px" data-zh="只保存在<b>这台手机／浏览器</b>（localStorage）— 不会同步到别人的设备。适合由一个人记录全团开销。先把团里每个人加一次，之后每笔支出随手记。">Saved on <b>this phone/browser only</b> (localStorage) — it won't sync to anyone else's device. Good for one person tracking the group's spending. Add everyone on the trip once, then log each expense as it happens.</p>
 
-    <div class="sp-tabs"><button id="spTabSplit" class="on" data-spmode="split" data-zh="💸 谁欠谁">💸 Who owes who</button><button id="spTabTabung" data-spmode="tabung" data-zh="🏦 Tabung 公款">🏦 Tabung (pool)</button></div><div id="tbPane" style="display:none"><div id="tbSharedPanel"></div><p style="font-size:12.5px;color:var(--mute);margin-bottom:10px" data-zh="共同的钱箱：大家先把钱<b>放进去</b>，团体开销再从里面<b>拿出来</b>。适合你们有一笔共同基金，而不是各付各的再算谁欠谁。">A shared kitty: everyone pays money <b>in</b>, and group costs come <b>out</b> of it. Use this when you hold one common fund rather than tracking who owes whom.</p><div style="margin-bottom:10px"><div style="font-weight:900;font-size:13px;margin-bottom:6px" data-zh="谁有份">Who is in the tabung</div><div id="tbMemberChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div><div style="display:flex;gap:6px"><input id="tbNewMember" placeholder="Add name…" data-zh-ph="加名字…" style="flex:1;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px"><button onclick="tbAddMember()" class="cpchip" style="cursor:pointer" data-zh="+ 新增">+ Add</button></div></div><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><span style="font-size:11.5px;color:var(--mute)" data-zh="货币">Currency</span><select id="tbCur" style="padding:7px 8px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:700"><option value="CNY">¥ RMB</option><option value="MYR">RM MYR</option><option value="SGD">S$ SGD</option></select><span style="font-size:11px;color:var(--mute)" data-zh="用在下一笔">applies to the next entry</span></div><div style="border-top:1px dashed var(--line);margin:12px 0;padding-top:11px"><div style="font-weight:900;font-size:13px;margin-bottom:6px;color:var(--matcha)" data-zh="⬇ 存钱 — 有人出资">⬇ Money in — someone contributes</div><div class="tb-form"><select id="tbWho"></select><input id="tbInAmt" placeholder="Amount paid in" data-zh-ph="存入金额" type="number" step="0.01"><input id="tbInRemark" placeholder="Remark (optional)" data-zh-ph="备注（选填）"><button class="tb-go in" onclick="tbAddIn()" data-zh="记一笔存入">Add contribution</button></div></div><div style="border-top:1px dashed var(--line);margin:12px 0;padding-top:11px"><div style="font-weight:900;font-size:13px;margin-bottom:6px;color:var(--red)" data-zh="⬆ 花钱 — 从公款支出">⬆ Money out — paid from the pool</div><div class="tb-form"><label class="tb-sharelab" data-zh="谁一起分摊这笔？">Who shared this?</label><div id="tbShare" class="tb-whorow"></div><input id="tbOutDesc" placeholder="What was it for? (e.g. Day 7 DiDi)" data-zh-ph="花在哪？（例：第7天滴滴）"><input id="tbOutAmt" placeholder="Amount spent" data-zh-ph="支出金额" type="number" step="0.01"><input id="tbOutRemark" placeholder="Remark (optional)" data-zh-ph="备注（选填）"><button class="tb-go out" onclick="tbAddOut()" data-zh="记一笔支出">Add spending</button></div></div><div style="border-top:1px dashed var(--line);margin:12px 0;padding-top:11px"><div style="font-weight:900;font-size:13px;margin-bottom:6px" data-zh="公款状况">The pool</div><div id="tbBalance"></div></div><div style="border-top:1px dashed var(--line);margin:12px 0;padding-top:11px"><div style="font-weight:900;font-size:13px;margin-bottom:6px" data-zh="公款记录">Tabung log</div><div id="tbLog" style="font-size:12.5px"></div></div><div style="margin-top:12px"><button onclick="tbReset()" style="background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;color:var(--mute);cursor:pointer" data-zh="清空 Tabung">Clear the tabung</button></div></div><div id="spPane"><div id="spMembersRow" style="margin-bottom:10px">
+    <div class="sp-tabs"><button id="spTabSplit" class="on" data-spmode="split" data-zh="💸 谁欠谁">💸 Who owes who</button><button id="spTabTabung" data-spmode="tabung" data-zh="🏦 Tabung 公款">🏦 Tabung (pool)</button><button id="spTabMine" data-spmode="mine" data-zh="🧾 我的账">🧾 My spending</button></div><div id="myPane" style="display:none"><p style="font-size:12.5px;color:var(--mute);margin-bottom:10px" data-zh="只存在<b>这台设备</b>上，不跟任何人分享，也不进共享档案。记你自己带了多少钱、花了多少、还剩多少，以及代购的账。">Stays on <b>this device only</b> — not shared with anyone and never written to the shared files. What you brought, what you’ve spent, what’s left, and your 代购 list.</p><div class="my-sec"><div class="my-h"><span data-zh="你自己的汇率">Your conversion rate</span></div><div class="my-rate"><span>100 ¥ =</span><input id="myRate" type="number" step="0.0001" placeholder="60.00" oninput="mySetRate()"><span>MYR</span></div><div class="my-note" data-zh="填你在换钱点<b>实际换到的</b>汇率— 下面所有换算都用它。">Use the rate you <b>actually got</b> at the money changer — everything below converts with it.</div></div><div class="my-sec"><div class="my-h"><span data-zh="快速换算 — 这个多少马币？">Quick check — what is this in ringgit?</span></div><div class="my-calc"><input id="myCalcAmt" type="number" placeholder="200" oninput="myCalc()"><span>¥</span></div><div id="myCalcOut" class="my-calcout"></div><div class="my-note" data-zh="在店里看到价钱时直接输进来 — 不会记进账里。">Type a price while you’re standing in the shop — this doesn’t record anything.</div></div><div class="my-sec"><div class="my-h">⬇ <span data-zh="带了多少钱">Money in — what you brought</span></div><div class="my-form"><select id="myFundPay"><option value="cash" data-zh="💴 现金">💴 Cash</option><option value="wise" data-zh="💳 Wise / 卡">💳 Wise / card</option></select><select id="myFundCur"><option value="CNY">¥ VND</option><option value="MYR">RM MYR</option><option value="SGD">S$ SGD</option></select><input id="myFundAmt" placeholder="Amount" data-zh-ph="金额" type="number" step="0.01"><input id="myFundNote" placeholder="Note (optional)" data-zh-ph="备注（选填）"><button class="my-go in" onclick="myAddFund()" data-zh="记下带的钱">Add funds</button></div><div class="my-note" data-zh="现金和 Wise 分开记 — 这样才知道<b>钱包里</b>还剩多少，而不只是总数。">Log cash and Wise separately — that’s how you know what’s left <b>in your pocket</b>, not just in total.</div></div><div class="my-sec"><div class="my-h">⬆ <span data-zh="花了什么">Spending</span></div><div class="my-form"><input id="mySpDesc" placeholder="What was it for?" data-zh-ph="花在哪？"><div class="my-row2"><select id="mySpPay"><option value="cash" data-zh="💴 现金">💴 Cash</option><option value="wise" data-zh="💳 Wise / 卡">💳 Wise / card</option></select><select id="mySpCur"><option value="CNY">¥ VND</option><option value="MYR">RM MYR</option><option value="SGD">S$ SGD</option></select></div><input id="mySpAmt" placeholder="Amount" data-zh-ph="金额" type="number" step="0.01"><select id="mySpCat" onchange="myToggleDG()"><option value="food" data-zh="吃的">Food</option><option value="shopping" data-zh="购物">Shopping</option><option value="transport" data-zh="交通">Transport</option><option value="daigou" data-zh="代购">代购</option><option value="other" data-zh="其他" selected>Other</option></select><div id="myDGFields" style="display:none"><input id="mySpWho" placeholder="Buying for whom?" data-zh-ph="帮谁买？"><input id="mySpBudget" placeholder="Their budget (optional)" data-zh-ph="他给的预算（选填）" type="number" step="0.01"></div><input id="mySpRemark" placeholder="Remark (optional)" data-zh-ph="备注（选填）"><button class="my-go out" onclick="myAddSpend()" data-zh="记一笔">Add spending</button></div></div><div class="my-sec"><div class="my-h"><span data-zh="还剩多少">Budget left</span></div><div id="myBudget"></div></div><div class="my-sec"><div class="my-h"><span data-zh="按类别">By category</span></div><div id="myCats"></div></div><div class="my-sec"><div class="my-h">代购 — <span data-zh="预算 vs 实付">budget vs paid</span></div><div id="myDaigou"></div></div><div class="my-sec"><div class="my-h"><span data-zh="全部记录">Everything logged</span></div><div id="myLog"></div></div><div style="margin-top:12px"><button onclick="myReset()" style="background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;color:var(--mute);cursor:pointer" data-zh="清空我的账">Clear My spending</button></div><div id="myBody"></div></div><div id="tbPane" style="display:none"><div id="tbSharedPanel"></div><p style="font-size:12.5px;color:var(--mute);margin-bottom:10px" data-zh="共同的钱箱：大家先把钱<b>放进去</b>，团体开销再从里面<b>拿出来</b>。适合你们有一笔共同基金，而不是各付各的再算谁欠谁。">A shared kitty: everyone pays money <b>in</b>, and group costs come <b>out</b> of it. Use this when you hold one common fund rather than tracking who owes whom.</p><div style="margin-bottom:10px"><div style="font-weight:900;font-size:13px;margin-bottom:6px" data-zh="谁有份">Who is in the tabung</div><div id="tbMemberChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div><div style="display:flex;gap:6px"><input id="tbNewMember" placeholder="Add name…" data-zh-ph="加名字…" style="flex:1;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px"><button onclick="tbAddMember()" class="cpchip" style="cursor:pointer" data-zh="+ 新增">+ Add</button></div></div><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><span style="font-size:11.5px;color:var(--mute)" data-zh="货币">Currency</span><select id="tbCur" style="padding:7px 8px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:700"><option value="CNY">¥ RMB</option><option value="MYR">RM MYR</option><option value="SGD">S$ SGD</option></select><span style="font-size:11px;color:var(--mute)" data-zh="用在下一笔">applies to the next entry</span></div><div style="border-top:1px dashed var(--line);margin:12px 0;padding-top:11px"><div style="font-weight:900;font-size:13px;margin-bottom:6px;color:var(--matcha)" data-zh="⬇ 存钱 — 有人出资">⬇ Money in — someone contributes</div><div class="tb-form"><select id="tbWho"></select><input id="tbInAmt" placeholder="Amount paid in" data-zh-ph="存入金额" type="number" step="0.01"><input id="tbInRemark" placeholder="Remark (optional)" data-zh-ph="备注（选填）"><button class="tb-go in" onclick="tbAddIn()" data-zh="记一笔存入">Add contribution</button></div></div><div style="border-top:1px dashed var(--line);margin:12px 0;padding-top:11px"><div style="font-weight:900;font-size:13px;margin-bottom:6px;color:var(--red)" data-zh="⬆ 花钱 — 从公款支出">⬆ Money out — paid from the pool</div><div class="tb-form"><label class="tb-sharelab" data-zh="谁一起分摊这笔？">Who shared this?</label><div id="tbShare" class="tb-whorow"></div><input id="tbOutDesc" placeholder="What was it for? (e.g. Day 7 DiDi)" data-zh-ph="花在哪？（例：第7天滴滴）"><input id="tbOutAmt" placeholder="Amount spent" data-zh-ph="支出金额" type="number" step="0.01"><input id="tbOutRemark" placeholder="Remark (optional)" data-zh-ph="备注（选填）"><button class="tb-go out" onclick="tbAddOut()" data-zh="记一笔支出">Add spending</button></div></div><div style="border-top:1px dashed var(--line);margin:12px 0;padding-top:11px"><div style="font-weight:900;font-size:13px;margin-bottom:6px" data-zh="公款状况">The pool</div><div id="tbBalance"></div></div><div style="border-top:1px dashed var(--line);margin:12px 0;padding-top:11px"><div style="font-weight:900;font-size:13px;margin-bottom:6px" data-zh="公款记录">Tabung log</div><div id="tbLog" style="font-size:12.5px"></div></div><div style="margin-top:12px"><button onclick="tbReset()" style="background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;color:var(--mute);cursor:pointer" data-zh="清空 Tabung">Clear the tabung</button></div></div><div id="spPane"><div id="spMembersRow" style="margin-bottom:10px">
       <div style="font-weight:900;font-size:13px;margin-bottom:6px" data-zh="团队成员">Group members</div>
       <div id="spMemberChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div>
       <div style="display:flex;gap:6px">
@@ -1894,6 +2109,45 @@ footer .verfoot{display:block;margin-top:7px;font-weight:700;color:var(--ink);op
 </details>
 
 <!-- ============ REFERENCES ============ -->
+<details class="ref"><summary class="sec" id="notes" data-zh="<span class=&quot;g&quot;>📝</span>我的笔记 — 想到什么写什么"><span class="g">📝</span>My notes — anything at all</summary>
+<div class="info">
+  <div class="icard full">
+    <p style="font-size:12.5px;color:var(--mute);margin-bottom:11px" data-zh="没有固定用途 — 想写什么写什么。只存在<b>这台设备</b>上。">
+    No fixed purpose — write whatever you want. Stays on <b>this device only</b>.</p>
+
+    <div class="nt-new">
+      <input id="ntTitle" placeholder="Title (optional)" data-zh-ph="标题（选填）">
+      <textarea id="ntBody" rows="3" placeholder="Write anything…" data-zh-ph="随便写…"></textarea>
+      <div class="nt-opts">
+        <div class="nt-dots" id="ntDots"></div>
+        <button class="nt-pin-toggle" id="ntPinNew" title="Pin this note" data-zh="置顶">📌</button>
+        <button class="nt-add" onclick="ntAdd()" data-zh="加一张">Add note</button>
+      </div>
+    </div>
+
+    <div class="nt-bar">
+      <input id="ntSearch" placeholder="Search notes…" data-zh-ph="搜笔记…" oninput="ntRenderAll()">
+      <span class="nt-count" id="ntCount"></span>
+    </div>
+
+    <div id="ntGrid" class="nt-grid"></div>
+
+    <div style="margin-top:12px"><button onclick="ntReset()"
+      style="background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;
+      font-size:12px;color:var(--mute);cursor:pointer" data-zh="清空笔记">Clear all notes</button></div>
+  </div>
+</div>
+</details>
+
+<details class="ref"><summary class="sec" id="film"><span class="g">🔗</span><span data-zh="参考链接">Reference links</span></summary>
+<div class="info">
+  <div class="icard full">
+    <p class="pk-intro" data-zh="任何想存的链接都可以贴进来 — 小红书、地图、预订确认、想拍的镜头。勾起来表示做过了。">Anything you want to keep — Xiaohongshu posts, maps, booking confirmations, shots you want to get. Tick them off as you go. Paste new links at the bottom to add more.</p>
+    <div id="rlBody"></div>
+  </div>
+</div>
+</details>
+
 <details class="ref"><summary class="sec" id="refs" data-zh="<span class=&quot;g&quot;>📚</span>参考资料 &amp; 链接"><span class="g">📚</span>References &amp; links</summary>
 <div class="info">
   <div class="icard full"><h4 data-zh="🧾 旅行社报价单">🧾 The travel agent’s quote</h4>
@@ -1910,7 +2164,7 @@ footer .verfoot{display:block;margin-top:7px;font-weight:700;color:var(--ink);op
 </div>
 </details>
 
-<footer data-zh="为你们 2027年1月16–23日的成都 + 九寨沟之旅而做 · 营业时间、价格和车程是 2026年9月核对的冬季一般情况 — 门票和末班车时间请当天再确认；海关额度只是摘要，最终以海关人员为准。&lt;span class=&quot;verfoot&quot; id=&quot;verFoot&quot;&gt;指南版本 &lt;b&gt;v1&lt;/b&gt; · 更新于 2026年9月24日&lt;/span&gt;">Built for your 16–23 Jan 2027 Chengdu + Jiuzhaigou trip · opening hours, prices and road times are typical winter figures checked Sep 2026 — confirm tickets and last-bus times on the day; customs allowances are a summary, the officer has the final word. <span class="verfoot" id="verFoot">Guide version <b>v1</b> · updated 24 Sep 2026</span></footer>
+<footer data-zh="为你们 2027年1月16–23日的成都 + 九寨沟之旅而做 · 营业时间、价格和车程是 2026年9月核对的冬季一般情况 — 门票和末班车时间请当天再确认；海关额度只是摘要，最终以海关人员为准。&lt;span class=&quot;verfoot&quot; id=&quot;verFoot&quot;&gt;指南版本 &lt;b&gt;v1&lt;/b&gt; · 更新于 2026年9月24日&lt;/span&gt;">Built for your 16–23 Jan 2027 Chengdu + Jiuzhaigou trip · opening hours, prices and road times are typical winter figures checked Sep 2026 — confirm tickets and last-bus times on the day; customs allowances are a summary, the officer has the final word. <span class="verfoot" id="verFoot">Guide version <b>v2</b> · updated 24 Sep 2026</span></footer>
 
 
 <script>
@@ -2446,7 +2700,8 @@ function pkDefaults(){
 
 function pkNormalise(d){
   var def = pkDefaults();
-  var out = {tab: (d && d.tab === "pack") ? "pack" : "prep", cats: [], prep: [], pack: []};
+  var out = {tab: (d && d.tab === "pack") ? "pack" : "prep", cats: [], prep: [], pack: [],
+             added: (d && Object.prototype.toString.call(d.added) === "[object Array]") ? d.added.slice() : []};
   if(d && Object.prototype.toString.call(d.cats) === "[object Array]"){
     d.cats.forEach(function(c){
       if(!c || typeof c !== "object" || !c.id || !c.label) return;
@@ -2508,10 +2763,54 @@ function pkMigrate(old){
   return def;
 }
 
+/* Items added after people already had a saved list. Each is applied once,
+   tracked in data.added, so deleting one keeps it deleted. Nothing else in
+   the saved list is read, reordered or changed. */
+var PK_ADDITIONS = [
+  /* {key:"uniqueKey", where:"pack"|"prep", cat:"cloth", catDef:{...}, catAfter:"toil",
+      text:"", textZh:"", tag:"", tagZh:""} */
+];
+function pkTopUp(data){
+  if(!data) return data;
+  if(Object.prototype.toString.call(data.added) !== "[object Array]") data.added = [];
+  var changed = false;
+  PK_ADDITIONS.forEach(function(a){
+    if(data.added.indexOf(a.key) > -1) return;          /* already offered once */
+    /* an addition may need a category that didn't exist when they saved */
+    if(a.catDef && Object.prototype.toString.call(data.cats) === "[object Array]"){
+      var has = data.cats.some(function(c){ return c && c.id === a.catDef.id; });
+      if(!has){
+        var at = -1;
+        data.cats.forEach(function(c, k){ if(c && c.id === a.catAfter) at = k; });
+        if(at > -1) data.cats.splice(at + 1, 0, a.catDef);
+        else data.cats.push(a.catDef);
+      }
+    }
+    var list = (a.where === "prep") ? data.prep : data.pack;
+    if(Object.prototype.toString.call(list) !== "[object Array]") return;
+    var dup = list.some(function(i){
+      return i && (i.text === a.text || (a.textZh && i.textZh === a.textZh));
+    });
+    if(!dup){
+      var row = {id: pkUid(), text: a.text, textZh: a.textZh,
+                 tag: a.tag, tagZh: a.tagZh, done: false, remark: ""};
+      if(a.where === "pack"){
+        var cats = (data.cats || []).map(function(c){ return c.id; });
+        row.cat = (cats.indexOf(a.cat) > -1) ? a.cat : (cats[0] || "misc");
+        row.qty = "";
+      }
+      list.push(row);
+    }
+    data.added.push(a.key);
+    changed = true;
+  });
+  if(changed){ try{ localStorage.setItem(PK_KEY, JSON.stringify(data)); }catch(e){} }
+  return data;
+}
 function pkLoad(){
   try{
     var raw = localStorage.getItem(PK_KEY);
-    if(raw) return pkNormalise(JSON.parse(raw));
+    if(raw) return pkTopUp(pkNormalise(JSON.parse(raw)));
     var v2 = localStorage.getItem("chengduTripPack_v2") || localStorage.getItem("chengduTripPack_v1");
     if(v2) return pkMigrate(JSON.parse(v2));
     return pkDefaults();
@@ -3405,7 +3704,7 @@ var SF = (function(){
 })();
 
 /* ---- To-try list: Excel <-> items ---- */
-SF.TRY_COLS = ["id","name","tried","skipping","desc","where","links","qty","price","photo","remark"];
+SF.TRY_COLS = ["id","name","tried","skipping","desc","where","hours","maplink","links","qty","price","photo","remark"];
 SF.parsers.trylist = function(wb){
   var items = [];
   SF.sheetRows(wb, "TryList").forEach(function(r, i){
@@ -3415,7 +3714,7 @@ SF.parsers.trylist = function(wb){
     items.push({
       id: id || ("sx" + (i + 1)), done: /^(y|yes|true|1|✓|✔|tried|done)$/.test(tried),
       list:"daily", name:name, photo:String(r.photo || "").trim(), desc:String(r.desc || r.description || ""),
-      where:String(r.where || ""), links:String(r.links || ""), qty:String(r.qty || ""), price:String(r.price || ""),
+      where:String(r.where || ""), hours:String(r.hours || ""), maplink:String(r.maplink || r.map || ""), links:String(r.links || ""), qty:String(r.qty || ""), price:String(r.price || ""),
       remark:String(r.remark || ""),
       excl:String(r.skipping || "").split(/[,;、，]/).map(function(x){ return x.trim(); }).filter(Boolean),
       edited:[]
@@ -3427,14 +3726,14 @@ SF.parsers.trylist = function(wb){
 SF.toSheets.trylist = function(data){
   var rows = [SF.TRY_COLS.slice()];
   (data.items || []).forEach(function(it){
-    rows.push([it.id, it.name, it.done ? "Y" : "", (it.excl || []).join(", "), it.desc, it.where, it.links, it.qty, it.price, it.photo, it.remark]);
+    rows.push([it.id, it.name, it.done ? "Y" : "", (it.excl || []).join(", "), it.desc, it.where, it.hours || "", it.maplink || "", it.links, it.qty, it.price, it.photo, it.remark]);
   });
   return {TryList: rows};
 };
 SF.serializers.trylist = function(data, meta){
   var wb = XLSX.utils.book_new();
   var ws = XLSX.utils.aoa_to_sheet(SF.toSheets.trylist(data).TryList);
-  ws["!cols"] = [{wch:8},{wch:44},{wch:6},{wch:22},{wch:60},{wch:40},{wch:30},{wch:6},{wch:14},{wch:24},{wch:40}];
+  ws["!cols"] = [{wch:8},{wch:44},{wch:6},{wch:22},{wch:60},{wch:40},{wch:24},{wch:46},{wch:30},{wch:6},{wch:14},{wch:24},{wch:40}];
   XLSX.utils.book_append_sheet(wb, ws, "TryList");
   SF.appendMeta(wb, meta, "TryList");
   return wb;
@@ -3557,8 +3856,75 @@ var SL_MODES = ["souv","daily"];
 /* Two lists live in one array, told apart by item.list:
      souv  = carry it home      daily = eat / use / do it there           */
 function slModeOf(v){ return SL_MODES.indexOf(v) > -1 ? v : "souv"; }
-/* People on the trip. A To-try item can mark who is NOT having it (item.excl). */
-var SL_PEOPLE = ["Kar Wai","Traveller 2","Traveller 3","Traveller 4"];
+/* People on the trip. A To-try item can mark who is NOT having it (item.excl).
+   Editable from the To-try tab; kept in its own key so it survives list resets. */
+var SL_PEOPLE_KEY = "chengduTripPeople_v1";
+var SL_PEOPLE_DEFAULT = ["Kar Wai","Traveller 2","Traveller 3","Traveller 4"];
+var SL_PEOPLE = (function(){
+  try{
+    var raw = localStorage.getItem(SL_PEOPLE_KEY);
+    if(raw){
+      var a = JSON.parse(raw);
+      if(Object.prototype.toString.call(a) === "[object Array]"){
+        a = a.map(function(x){ return String(x || "").trim(); }).filter(Boolean);
+        if(a.length) return a;
+      }
+    }
+  }catch(e){}
+  return SL_PEOPLE_DEFAULT.slice();
+})();
+function slPeopleSave(){
+  try{ localStorage.setItem(SL_PEOPLE_KEY, JSON.stringify(SL_PEOPLE)); }catch(e){}
+}
+function slPeopleAdd(){
+  var el = document.getElementById("slNewPerson");
+  if(!el) return;
+  var v = (el.value || "").trim();
+  if(!v) return;
+  if(SL_PEOPLE.length >= 12){ alert(T("Twelve is plenty.")); return; }
+  if(SL_PEOPLE.some(function(x){ return x.toLowerCase() === v.toLowerCase(); })){
+    alert(T("That name is already on the list.")); el.value = ""; return;
+  }
+  SL_PEOPLE.push(v); slPeopleSave(); el.value = ""; slRenderAll();
+}
+function slPeopleRemove(name){
+  /* who has this person marked as skipping something? */
+  var used = 0;
+  try{
+    (slData().items || []).forEach(function(i){
+      if((i.excl || []).indexOf(name) > -1) used++;
+    });
+  }catch(e){}
+  var msg = used
+    ? T("Remove") + " " + name + "? " + used + " " + T("item(s) still mark them as skipping \u2014 those marks go too.")
+    : T("Remove") + " " + name + "?";
+  if(!confirm(msg)) return;
+  SL_PEOPLE = SL_PEOPLE.filter(function(x){ return x !== name; });
+  slPeopleSave();
+  /* drop them from every item so no orphan chips remain */
+  try{
+    var dd = slData();
+    (dd.items || []).forEach(function(i){
+      if(i.excl && i.excl.indexOf(name) > -1){
+        i.excl = i.excl.filter(function(x){ return x !== name; });
+      }
+    });
+    slSave();
+  }catch(e){}
+  slRenderAll();
+}
+function slPeopleBar(){
+  var chips = SL_PEOPLE.map(function(p){
+    return '<span class="pp-chip">' + slEsc(p) +
+           '<button data-pprm="' + slEsc(p) + '" title="remove">\u00d7</button></span>';
+  }).join("");
+  return '<div class="pp-bar">'
+    + '<span class="pp-lab">' + T("Who\u2019s on this trip:") + '</span>'
+    + chips
+    + '<span class="pp-add"><input id="slNewPerson" placeholder="' + T("add a name") + '" maxlength="18">'
+    + '<button onclick="slPeopleAdd()">' + T("Add") + '</button></span>'
+    + '</div>';
+}
 /* the skip-list roster follows the tabung members once the shared tabung has loaded */
 SF.on("tabung", function(d){
   if(d && d.members && d.members.length){
@@ -3567,7 +3933,7 @@ SF.on("tabung", function(d){
     if(typeof slRenderAll === "function" && typeof slData !== "undefined") slRenderAll();
   }
 });
-var SL_FIELDS = ["name","photo","desc","where","links","qty","price","remark","excl"];
+var SL_FIELDS = ["name","photo","desc","where","hours","maplink","links","qty","price","remark","excl"];
 /* ---- v71: the To-try list has two sources ----
      local  = "Customise": this device only (as before)
      shared = "From Excel": data/trylist.xlsx, one copy for the whole group, password to edit */
@@ -3632,6 +3998,8 @@ function slNormalise(d){
         photo: i.photo || "",
         desc: i.desc || "",
         where: i.where || "",
+        hours: i.hours || "",
+        maplink: i.maplink || "",
         links: i.links || "",
         qty: i.qty === undefined ? "" : String(i.qty),
         /* free text, not a number — "¥900–1,100 / 12片" has to survive a reload */
@@ -3841,7 +4209,7 @@ function slAdd(){
 function slNewId(){ return "sl" + Date.now().toString(36) + Math.random().toString(36).slice(2,5); }
 function slBlank(id, name){
   return {id:id, done:false, name:name || "", list:slMode(),
-          photo:"", desc:"", where:"", links:"", qty:"", price:"", remark:"", excl:[],
+          photo:"", desc:"", where:"", hours:"", maplink:"", links:"", qty:"", price:"", remark:"", excl:[],
           edited:SL_FIELDS.slice()};
 }
 var slFocus = null;   /* card to scroll to + highlight after the next redraw */
@@ -3869,7 +4237,7 @@ function slCopy(id){
   var nid = slNewId();
   var dup = {id:nid, done:false, list:slModeOf(src.list),
              name:(src.name || "") + " " + T("(copy)"),
-             photo:src.photo || "", desc:src.desc || "", where:src.where || "", links:src.links || "",
+             photo:src.photo || "", desc:src.desc || "", where:src.where || "", hours:src.hours || "", maplink:src.maplink || "", links:src.links || "",
              qty:src.qty === undefined ? "" : String(src.qty), price:src.price === undefined ? "" : String(src.price),
              remark:src.remark || "", excl:(src.excl || []).slice(),
              edited:SL_FIELDS.slice()};
@@ -3892,6 +4260,110 @@ function slToggleExcl(id, who){
 }
 var slSkipOpen = null;   /* which card has its "Skipping" dropdown open */
 /* Dropdown beside the tick button: a checkbox per person. Ticking saves at once. */
+/* Photo: a URL, or paste a screenshot straight in.
+   A pasted image is resized and re-encoded before it is stored, because the
+   raw clipboard bitmap is megabytes and this has to fit in localStorage and
+   in the shared spreadsheet. */
+/* An image has to survive a round trip through a spreadsheet cell, and Excel
+   caps a cell at 32,767 characters. So the ceiling here is on the length of
+   the data URL, not on pixels, and we step down both size and quality until
+   it fits. A flat UI screenshot lands around 4 kB; a detailed photo needs
+   the smaller sizes. */
+var SL_PHOTO_SIZES = [620, 520, 440, 360, 280];
+var SL_PHOTO_QS    = [0.72, 0.6, 0.5, 0.4];
+var SL_PHOTO_CAP   = 30000;          /* chars, safely under Excel's 32,767 */
+
+function slPhotoField(it){
+  var v = it.photo || "";
+  var isData = /^data:image\//i.test(v);
+  var note = isData
+    ? '<span class="sl-photo-tag">\ud83d\uddbc ' + T("pasted image") + ' \u00b7 ' + Math.round(v.length/1024) + ' kB</span>'
+    : '';
+  return '<label class="sl-f sl-f-photo"><span>' + T("Photo") + note + '</span>'
+    + '<input data-sl="' + it.id + '" data-f="photo" data-photopaste="1" '
+    + 'placeholder="' + T("https://... or paste a screenshot here") + '" '
+    + 'value="' + slEsc(isData ? "" : v) + '"></label>';
+}
+
+function slShrinkImage(file, cb){
+  var fr = new FileReader();
+  fr.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var best = null;
+      for(var s = 0; s < SL_PHOTO_SIZES.length && !best; s++){
+        var px = SL_PHOTO_SIZES[s];
+        var scale = Math.min(1, px / Math.max(img.width, img.height));
+        var cw = Math.max(1, Math.round(img.width * scale));
+        var ch = Math.max(1, Math.round(img.height * scale));
+        var c = document.createElement("canvas");
+        c.width = cw; c.height = ch;
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cw, ch);   /* flatten transparency */
+        ctx.drawImage(img, 0, 0, cw, ch);
+        for(var q = 0; q < SL_PHOTO_QS.length; q++){
+          var out = c.toDataURL("image/jpeg", SL_PHOTO_QS[q]);
+          if(out.length <= SL_PHOTO_CAP){ best = {url:out, w:cw, h:ch}; break; }
+        }
+      }
+      cb(best ? best.url : null, best ? best.w : 0, best ? best.h : 0);
+    };
+    img.onerror = function(){ cb(null); };
+    img.src = fr.result;
+  };
+  fr.onerror = function(){ cb(null); };
+  fr.readAsDataURL(file);
+}
+
+document.addEventListener("paste", function(e){
+  var el = e.target;
+  if(!el || !el.getAttribute || el.getAttribute("data-photopaste") !== "1") return;
+  var cd = e.clipboardData || window.clipboardData;
+  if(!cd || !cd.items) return;
+  var file = null;
+  for(var i = 0; i < cd.items.length; i++){
+    var it2 = cd.items[i];
+    if(it2.kind === "file" && /^image\//.test(it2.type)){ file = it2.getAsFile(); break; }
+  }
+  if(!file) return;                       /* plain text paste: leave it alone */
+  e.preventDefault();
+  var id = el.getAttribute("data-sl");
+  el.value = T("working\u2026");
+  slShrinkImage(file, function(dataUrl, w, h){
+    if(!dataUrl){
+      el.value = "";
+      alert(T("That image is too big even after shrinking. Try a smaller crop."));
+      return;
+    }
+    var item = slItems().filter(function(x){ return x.id === id; })[0];
+    if(!item){ el.value = ""; return; }
+    item.photo = dataUrl;
+    slSave();
+    slRenderAll();
+  });
+});
+function slMapField(it){
+  var v = (it.maplink || "").trim();
+  /* the Open link is always in the DOM and toggled as you type, so it appears
+     without waiting for the card to redraw */
+  return '<label class="sl-f sl-f-map"><span>' + T("Google Maps link")
+    + '<a class="sl-mapgo" href="' + slEsc(v || "#") + '" target="_blank" rel="noopener"'
+    + (v ? '' : ' hidden') + '>' + T("Open") + ' \u2197</a></span>'
+    + '<input type="url" inputmode="url" data-sl="' + it.id + '" data-f="maplink" '
+    + 'placeholder="' + T("paste the Google Maps link") + '" value="' + slEsc(it.maplink || "") + '"></label>';
+}
+/* keep the Open link in step with the box */
+document.addEventListener("input", function(e){
+  var el = e.target;
+  if(!el || el.getAttribute === undefined) return;
+  if(el.getAttribute("data-f") !== "maplink") return;
+  var lab = el.closest ? el.closest(".sl-f-map") : null;
+  var a = lab && lab.querySelector(".sl-mapgo");
+  if(!a) return;
+  var v = (el.value || "").trim();
+  if(v){ a.href = v; a.removeAttribute("hidden"); }
+  else { a.href = "#"; a.setAttribute("hidden", ""); }
+});
 function slSkipDropdown(it){
   var ex = it.excl || [], open = slSkipOpen === it.id;
   var menu = open
@@ -3906,13 +4378,24 @@ function slSkipDropdown(it){
        + '\ud83d\udeab ' + T("Skipping") + (ex.length ? ' (' + ex.length + ')' : '') + ' \u25be</button>'
        + menu + '</div>';
 }
+function slAllSkipping(it){
+  /* everyone on the trip has marked it skip -> nobody is having it */
+  var people = (typeof SL_PEOPLE !== "undefined" && SL_PEOPLE.length) ? SL_PEOPLE : [];
+  if(!people.length) return false;
+  var ex = (it.excl || []).filter(Boolean);
+  return people.every(function(p){ return ex.indexOf(p) > -1; });
+}
 function slSkipLine(it){
   var ex = (it.excl || []).filter(Boolean);
   if(!ex.length) return "";
+  if(slAllSkipping(it)){
+    return '<div class="sl-skipline all"><span class="sl-skipall">\ud83d\udeab ' + T("To skip \u2014 nobody is having this") + '</span></div>';
+  }
   return '<div class="sl-skipline"><span>\ud83d\udeab ' + T("Skipping:") + '</span>'
        + ex.map(function(p){ return '<span class="sl-chip excl">' + slEsc(p) + '</span>'; }).join("") + '</div>';
 }
 /* Bottom of the To-try list: how much has been tried, and who skips the most. */
+function slPeopleBarIfTry(){ return (slMode() === "daily") ? slPeopleBar() : ""; }
 function slSkipStats(items){
   var tried = items.filter(function(i){ return i.done; }).length;
   var counts = SL_PEOPLE.map(function(p){
@@ -3941,6 +4424,21 @@ function slSkipStats(items){
 }
 
 /* comma-separated text -> chips */
+/* Collapsed-card chips: where it is, when it opens, and a jump to the pin.
+   Hours sit beside the location so you can scan the list without opening cards. */
+function slPlaceChips(it){
+  var out = slSplitWhere(it.where).map(function(t){
+    return '<span class="sl-chip">\ud83d\udccd ' + slEsc(t) + '</span>';
+  });
+  var h = String(it.hours == null ? "" : it.hours).trim();
+  if(h) out.push('<span class="sl-chip sl-chip-hrs">\ud83d\udd52 ' + slEsc(h) + '</span>');
+  var m = String(it.maplink == null ? "" : it.maplink).trim();
+  if(/^https?:\/\//i.test(m)){
+    out.push('<a class="sl-chip link" href="' + slEsc(m) + '" target="_blank" rel="noopener noreferrer">'
+      + '\ud83d\uddfa ' + T("Map") + '</a>');
+  }
+  return out.length ? '<div class="sl-chips">' + out.join("") + '</div>' : "";
+}
 function slChips(raw, isLink){
   var parts = isLink
     ? String(raw||"").split(",").map(function(s){ return s.trim(); }).filter(Boolean)
@@ -4075,7 +4573,7 @@ function slRenderAll(){
           + (String(it.price == null ? "" : it.price).trim()
                ? '<span class="sl-price-chip">' + slEsc(it.price) + '</span>' : '')
         + '</div>'
-        + slChips(it.where, false)
+        + slPlaceChips(it)
         + slChips(it.links, true)
         + (daily ? slSkipLine(it) : '')
         + (it.desc ? '<div class="sl-desc">' + slEsc(it.desc) + '</div>' : '')
@@ -4091,10 +4589,12 @@ function slRenderAll(){
           + '<label class="sl-f wide"><span>' + T("Description") + '</span>'
             + '<textarea rows="2" data-sl="' + it.id + '" data-f="desc" placeholder="' + T("What is it, why this one") + '">' + slEsc(it.desc) + '</textarea></label>'
           + slField(it.id, "where", it.where, slWord("where"), slWord("wherep"))
+          + slField(it.id, "hours", it.hours, T("Opening hours"), T("e.g. 06:00\u201314:00, closed Mon"))
+          + slMapField(it)
           + slField(it.id, "links", it.links, T("Reference links"), T("paste links, comma separated"))
           + slField(it.id, "qty", it.qty, T("Quantity"), T("-1 = as many as possible"))
           + slField(it.id, "price", it.price, T("Price"), T("e.g. \u00a51,200 / box"))
-          + slField(it.id, "photo", it.photo, T("Photo URL"), "https://...")
+          + slPhotoField(it)
           + '<label class="sl-f wide"><span>' + T("Remark") + '</span>'
             + '<input type="text" value="' + slEsc(it.remark) + '" data-sl="' + it.id + '" data-f="remark" placeholder="' + T("note") + '"></label>'
           + '<div class="sl-danger"><button class="sl-del" data-sldel="' + it.id + '">\ud83d\uddd1 ' + T("Delete this item") + '</button></div>'
@@ -4121,7 +4621,7 @@ function slRenderAll(){
   html = '<div class="sl-topadd"><button id="slNewTop">\uff0b ' + (slMode() === "daily" ? T("New thing to try") : T("New item")) + '</button></div>' + html;
   if(slShared()) html = '<div id="slSharedPanel">' + slSharedPanelHTML() + '</div>' + html;
   else if(slMode() === "souv" && vis.length > 1) html = '<div class="sl-sorthint">\u22ee\u22ee ' + T("Drag the handle to put items in your own order.") + '</div>' + html;
-  body.innerHTML = html;
+  body.innerHTML = slPeopleBarIfTry() + html;
   body.classList.toggle("sl-locked", slLocked());
   if(slLocked()){
     body.querySelectorAll("[data-sl]").forEach(function(el){
@@ -4188,6 +4688,8 @@ function slRenderAll(){
   });
   var ab = document.getElementById("slAddBtn");
   if(ab) ab.addEventListener("click", slAdd);
+  var np = document.getElementById("slNewPerson");
+  if(np) np.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); slPeopleAdd(); } });
   var ai = document.getElementById("slNew");
   if(ai) ai.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); slAdd(); } });
   window.scrollTo(0, keepY);
@@ -4306,7 +4808,7 @@ document.addEventListener("click", function(){ if(slSkipOpen){ slSkipOpen = null
 /* Single source of truth for the version shown on the page. Bump these two and
    both the header chip and the footer line follow. The values are also written
    into the HTML above, so the version still shows if scripts don't run. */
-var GUIDE_VERSION = "v1";
+var GUIDE_VERSION = "v2";
 var GUIDE_UPDATED = {en: "24 Sep 2026", zh: "2026年9月24日"};
 (function(){
   function paint(){
@@ -4329,7 +4831,7 @@ var GUIDE_UPDATED = {en: "24 Sep 2026", zh: "2026年9月24日"};
   /* Every key this guide writes. Kept in one place so "Everything" can never
      silently miss a section that was added later. */
   var ALL_KEYS = ["chengduTripShop_v2","chengduTripPack_v3","chengduTripSplit_v2","chengduTripTabung_v1",
-                  "chengduTripReels_v2","chengduTripPlaces_v1","chengduTripLang"];
+                  "chengduTripReels_v2","chengduTripPlaces_v1","chengduTripNotes_v1","chengduTripMine_v1","chengduTripPeople_v1","chengduTripLang"];
   var LABEL = {
     chengduTripShop_v2:  ["shopping list","购物清单"],
     chengduTripPack_v3:  ["packing list","行李清单"],
@@ -4864,15 +5366,22 @@ document.addEventListener("DOMContentLoaded", tbRenderAll);
 /* Trip Split has two independent tools now; this only swaps which pane shows. */
 (function(){
   function show(mode){
-    var sp = document.getElementById("spPane"), tb = document.getElementById("tbPane");
-    var a = document.getElementById("spTabSplit"), b = document.getElementById("spTabTabung");
+    var sp = document.getElementById("spPane"),
+        tb = document.getElementById("tbPane"),
+        my = document.getElementById("myPane");
+    var a = document.getElementById("spTabSplit"),
+        b = document.getElementById("spTabTabung"),
+        c = document.getElementById("spTabMine");
     if(!sp || !tb || !a || !b) return;
-    var t = (mode === "tabung");
-    sp.style.display = t ? "none" : "";
-    tb.style.display = t ? "" : "none";
-    a.classList.toggle("on", !t);
-    b.classList.toggle("on", t);
-    if(t && typeof tbRenderAll === "function") tbRenderAll();
+    if(mode !== "split" && mode !== "tabung" && mode !== "mine") mode = "split";
+    sp.style.display = (mode === "split")  ? "" : "none";
+    tb.style.display = (mode === "tabung") ? "" : "none";
+    if(my) my.style.display = (mode === "mine") ? "" : "none";
+    a.classList.toggle("on", mode === "split");
+    b.classList.toggle("on", mode === "tabung");
+    if(c) c.classList.toggle("on", mode === "mine");
+    if(mode === "tabung" && typeof tbRenderAll === "function") tbRenderAll();
+    if(mode === "mine"   && typeof myRenderAll === "function") myRenderAll();
   }
   document.addEventListener("click", function(e){
     var t = e.target && e.target.closest ? e.target.closest("[data-spmode]") : null;
@@ -4988,6 +5497,823 @@ document.addEventListener("DOMContentLoaded", tbRenderAll);
   if(typeof prev === "function"){ window.applyLang = function(){ prev.apply(this, arguments); render(); }; }
   window.refRender = render;
 })();
+</script>
+<script>
+/* ===== Timeline rows: show time + place, hide the detail until asked =====
+   Rows got long as stops were added. The headline (badge, title, distance)
+   stays; everything from the first .geo/.verdict/ul.pts/.back onwards is
+   folded away. Rows with no detail are left alone. */
+(function(){
+  var DETAIL = ".geo, .verdict, ul.pts, .back, .warnin";
+  function isDetail(el){
+    if(el.nodeType !== 1) return false;
+    return el.matches && el.matches(DETAIL);
+  }
+  function foldOne(row){
+    var dv = row.querySelector(":scope > .d");
+    if(!dv || dv.classList.contains("fold") || dv.querySelector(":scope > .rdet")) return;
+    var kids = [].slice.call(dv.children);
+    var start = -1;
+    for(var i = 0; i < kids.length; i++){ if(isDetail(kids[i])){ start = i; break; } }
+    if(start < 0) return;                      /* nothing worth hiding */
+
+    var det = document.createElement("div");
+    det.className = "rdet";
+    while(dv.children[start]) det.appendChild(dv.children[start]);
+    dv.appendChild(det);
+
+    /* how much is hidden, so a collapsed row still signals there's more */
+    var n = det.querySelectorAll("li").length;
+    var tag = document.createElement("span");
+    tag.className = "rmore";
+    tag.textContent = n ? ("+" + n) : "\u22ef";
+    var title = dv.querySelector(":scope > b") || dv.querySelector(":scope > .dist");
+    if(title && title.parentNode === dv) title.insertAdjacentElement("afterend", tag);
+    else dv.insertBefore(tag, det);
+
+    var cv = document.createElement("span");
+    cv.className = "rtog";
+    cv.textContent = "\u25be";
+    dv.insertBefore(cv, det);
+    dv.classList.add("fold");
+  }
+  function foldAll(scope){
+    (scope || document).querySelectorAll(".tl > .row").forEach(foldOne);
+    addBars(scope);
+  }
+  /* per-day expand / collapse, because sometimes you do want the lot */
+  function addBars(scope){
+    (scope || document).querySelectorAll(".tl").forEach(function(tl){
+      if(tl.previousElementSibling && tl.previousElementSibling.classList &&
+         tl.previousElementSibling.classList.contains("foldbar")) return;
+      if(!tl.querySelector(".d.fold")) return;
+      var bar = document.createElement("div");
+      bar.className = "foldbar";
+      bar.innerHTML = '<button data-foldall="open" data-zh="\u5168\u90e8\u5c55\u5f00">expand all</button>'
+                    + '<button data-foldall="shut" data-zh="\u5168\u90e8\u6536\u8d77">collapse all</button>';
+      tl.parentNode.insertBefore(bar, tl);
+    });
+  }
+  /* a tap on the row opens it, but never when you meant to press something */
+  document.addEventListener("click", function(e){
+    var bar = e.target.closest ? e.target.closest("[data-foldall]") : null;
+    if(bar){
+      var tl = bar.closest(".foldbar").nextElementSibling;
+      var open = bar.getAttribute("data-foldall") === "open";
+      if(tl) tl.querySelectorAll(":scope > .row").forEach(function(r){
+        if(r.querySelector(".d.fold")) r.classList.toggle("ropen", open);
+      });
+      return;
+    }
+    var dv = e.target.closest ? e.target.closest(".tl > .row > .d.fold") : null;
+    if(!dv) return;
+    if(e.target.closest("a, button, input, select, textarea, label, .mealpic")) return;
+    dv.parentNode.classList.toggle("ropen");
+  });
+
+  function run(){ try{ foldAll(document); }catch(err){} }
+  document.addEventListener("DOMContentLoaded", function(){
+    run();
+    /* days redraw when the shared file loads, so fold whatever appears later */
+    var mo = new MutationObserver(function(muts){
+      var touched = false;
+      muts.forEach(function(m){
+        [].slice.call(m.addedNodes).forEach(function(n){
+          if(n.nodeType === 1 && (n.matches && (n.matches(".row") || n.querySelector(".row")))) touched = true;
+        });
+      });
+      if(touched) run();
+    });
+    mo.observe(document.body, {childList:true, subtree:true});
+  });
+  var prev = window.applyLang;
+  if(typeof prev === "function"){ window.applyLang = function(){ prev.apply(this, arguments); run(); }; }
+  window.foldRows = run;
+})();
+</script>
+<script>
+/* ===== My notes ===== */
+var NT_KEY = "chengduTripNotes_v1";
+/* light tint + a stronger edge, so a colour still reads on both themes */
+var NT_COLORS = [
+  {id:"y", bg:"#fdf6e4", dk:"#2d2717", edge:"#dcb254"},
+  {id:"g", bg:"#e9f3ec", dk:"#16291f", edge:"#4f9d72"},
+  {id:"b", bg:"#eaf1fb", dk:"#16233a", edge:"#5b8fd6"},
+  {id:"r", bg:"#fdf1ef", dk:"#331d1a", edge:"#d9584a"},
+  {id:"p", bg:"#f4ecfa", dk:"#271a33", edge:"#a97ec9"},
+  {id:"n", bg:"", dk:"", edge:"#9aa4b6"}
+];
+function ntColor(id){
+  for(var i=0;i<NT_COLORS.length;i++){ if(NT_COLORS[i].id === id) return NT_COLORS[i]; }
+  return NT_COLORS[NT_COLORS.length-1];
+}
+function ntDefaults(){ return {notes:[]}; }
+function ntNormalise(d){
+  var out = ntDefaults();
+  if(!d || Object.prototype.toString.call(d.notes) !== "[object Array]") return out;
+  d.notes.forEach(function(n){
+    if(!n || typeof n !== "object") return;
+    var title = String(n.title || ""), body = String(n.body || "");
+    if(!title.trim() && !body.trim()) return;
+    out.notes.push({id:n.id || ("n"+Date.now()+Math.floor(Math.random()*1000)),
+      title:title, body:body, color:ntColor(n.color).id,
+      pin:!!n.pin, ts:n.ts || Date.now(), edited:!!n.edited});
+  });
+  return out;
+}
+function ntLoad(){
+  try{ var raw = localStorage.getItem(NT_KEY); return raw ? ntNormalise(JSON.parse(raw)) : ntDefaults(); }
+  catch(e){ return ntDefaults(); }
+}
+function ntSave(){ try{ localStorage.setItem(NT_KEY, JSON.stringify(ntData)); }catch(e){} }
+var ntData = ntLoad();
+var ntPick = "y", ntPinNew = false, ntEditing = null;
+
+function ntEsc(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function ntWhen(ts){
+  var d0 = new Date(ts), now = new Date();
+  var sameDay = d0.toDateString() === now.toDateString();
+  var hh = ("0"+d0.getHours()).slice(-2) + ":" + ("0"+d0.getMinutes()).slice(-2);
+  if(sameDay) return T("today") + " " + hh;
+  return (d0.getMonth()+1) + "/" + d0.getDate() + " " + hh;
+}
+function ntAdd(){
+  var t = document.getElementById("ntTitle"), b = document.getElementById("ntBody");
+  if(!t.value.trim() && !b.value.trim()){ alert(T("Write something first.")); return; }
+  ntData.notes.push({id:"n"+Date.now()+Math.floor(Math.random()*1000),
+    title:t.value, body:b.value, color:ntPick, pin:ntPinNew, ts:Date.now(), edited:false});
+  t.value = ""; b.value = "";
+  ntPinNew = false;
+  var pb = document.getElementById("ntPinNew"); if(pb) pb.classList.remove("on");
+  ntSave(); ntRenderAll();
+}
+function ntFind(id){ var f=null; ntData.notes.forEach(function(n){ if(n.id===id) f=n; }); return f; }
+function ntTogglePin(id){
+  var n = ntFind(id); if(!n) return;
+  n.pin = !n.pin; ntSave(); ntRenderAll();
+}
+function ntCycle(id){
+  var n = ntFind(id); if(!n) return;
+  var i = 0;
+  NT_COLORS.forEach(function(c,k){ if(c.id === n.color) i = k; });
+  n.color = NT_COLORS[(i+1) % NT_COLORS.length].id;
+  ntSave(); ntRenderAll();
+}
+function ntEdit(id){ ntEditing = (ntEditing === id) ? null : id; ntRenderAll(); }
+function ntCommit(id){
+  var n = ntFind(id); if(!n) return;
+  var t = document.getElementById("ntET_"+id), b = document.getElementById("ntEB_"+id);
+  if(t) n.title = t.value;
+  if(b) n.body = b.value;
+  n.edited = true;
+  ntEditing = null; ntSave(); ntRenderAll();
+}
+function ntDel(id){
+  var n = ntFind(id);
+  var label = n ? (n.title || n.body).slice(0,40) : "";
+  if(!confirm(T("Delete this note?") + (label ? "\n\n" + label : ""))) return;
+  ntData.notes = ntData.notes.filter(function(x){ return x.id !== id; });
+  if(ntEditing === id) ntEditing = null;
+  ntSave(); ntRenderAll();
+}
+function ntReset(){
+  if(!confirm(T("Delete every note on this device?"))) return;
+  ntData = ntDefaults(); ntEditing = null; ntSave(); ntRenderAll();
+}
+function ntRenderDots(){
+  var box = document.getElementById("ntDots");
+  if(!box) return;
+  var dark = document.documentElement.getAttribute("data-theme") === "dark";
+  box.innerHTML = NT_COLORS.map(function(c){
+    var fill = c.id === "n" ? "transparent" : (dark ? c.dk : c.bg);
+    return '<span class="nt-dot' + (c.id === ntPick ? " on" : "") + '" data-ntc="' + c.id + '"'
+         + ' style="background:' + fill + ';box-shadow:inset 0 0 0 2px ' + c.edge + '"></span>';
+  }).join("");
+  box.querySelectorAll("[data-ntc]").forEach(function(el){
+    el.addEventListener("click", function(){ ntPick = el.getAttribute("data-ntc"); ntRenderDots(); });
+  });
+}
+function ntRenderAll(){
+  try{ ntRenderInner(); }
+  catch(err){
+    var g = document.getElementById("ntGrid");
+    if(g) g.innerHTML = '<div class="nt-empty" style="color:var(--red)">' + ntEsc(err.message) + '</div>';
+  }
+}
+function ntRenderInner(){
+  ntRenderDots();
+  var grid = document.getElementById("ntGrid");
+  if(!grid) return;
+  var q = (document.getElementById("ntSearch") || {value:""}).value.trim().toLowerCase();
+  var dark = document.documentElement.getAttribute("data-theme") === "dark";
+
+  var list = ntData.notes.filter(function(n){
+    if(!q) return true;
+    return (n.title + " " + n.body).toLowerCase().indexOf(q) > -1;
+  });
+  /* pinned first, then newest */
+  list.sort(function(a,b){
+    if(a.pin !== b.pin) return a.pin ? -1 : 1;
+    return b.ts - a.ts;
+  });
+
+  var cnt = document.getElementById("ntCount");
+  if(cnt){
+    cnt.textContent = ntData.notes.length
+      ? (q ? list.length + " / " + ntData.notes.length : ntData.notes.length + " " + T("notes"))
+      : "";
+  }
+
+  if(!list.length){
+    grid.innerHTML = '<div class="nt-empty">'
+      + (ntData.notes.length ? T("Nothing matches that.") : T("No notes yet \u2014 write the first one above."))
+      + '</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(function(n){
+    var c = ntColor(n.color);
+    var bg = c.id === "n" ? "var(--card)" : (dark ? c.dk : c.bg);
+    var editing = (ntEditing === n.id);
+    var inner;
+    if(editing){
+      inner = '<input class="nt-edit" id="ntET_' + n.id + '" value="' + ntEsc(n.title)
+            + '" placeholder="' + T("Title") + '" style="font-weight:900;margin-bottom:6px">'
+            + '<textarea class="nt-edit" id="ntEB_' + n.id + '" rows="4">' + ntEsc(n.body) + '</textarea>'
+            + '<div style="display:flex;gap:6px;margin-top:8px">'
+            + '<button class="nt-add" data-ntsave="' + n.id + '">' + T("Save") + '</button>'
+            + '<button class="nt-add" data-ntcancel="1" style="background:var(--paper);color:var(--mute)">'
+            + T("Cancel") + '</button></div>';
+    } else {
+      inner = (n.title.trim() ? '<div class="nt-t">' + ntEsc(n.title) + '</div>' : '')
+            + (n.body.trim() ? '<div class="nt-b">' + ntEsc(n.body) + '</div>' : '')
+            + '<div class="nt-meta"><span>' + ntWhen(n.ts)
+            + (n.edited ? ' \u00b7 ' + T("edited") : '') + '</span></div>';
+    }
+    return '<div class="nt-card' + (n.pin ? " pin" : "") + '" style="background:' + bg
+         + ';border-left-color:' + c.edge + '">'
+         + (editing ? '' :
+            '<div class="nt-acts">'
+            + '<button data-ntpin="' + n.id + '" class="' + (n.pin ? "on" : "") + '" title="' + T("Pin") + '">\ud83d\udccc</button>'
+            + '<button data-ntcol="' + n.id + '" title="' + T("Colour") + '">\ud83c\udfa8</button>'
+            + '<button data-ntedit="' + n.id + '" title="' + T("Edit") + '">\u270e</button>'
+            + '<button data-ntdel="' + n.id + '" title="' + T("Delete") + '">\u00d7</button></div>')
+         + inner + '</div>';
+  }).join("");
+
+  grid.querySelectorAll("[data-ntpin]").forEach(function(e){
+    e.addEventListener("click", function(){ ntTogglePin(e.getAttribute("data-ntpin")); }); });
+  grid.querySelectorAll("[data-ntcol]").forEach(function(e){
+    e.addEventListener("click", function(){ ntCycle(e.getAttribute("data-ntcol")); }); });
+  grid.querySelectorAll("[data-ntedit]").forEach(function(e){
+    e.addEventListener("click", function(){ ntEdit(e.getAttribute("data-ntedit")); }); });
+  grid.querySelectorAll("[data-ntdel]").forEach(function(e){
+    e.addEventListener("click", function(){ ntDel(e.getAttribute("data-ntdel")); }); });
+  grid.querySelectorAll("[data-ntsave]").forEach(function(e){
+    e.addEventListener("click", function(){ ntCommit(e.getAttribute("data-ntsave")); }); });
+  grid.querySelectorAll("[data-ntcancel]").forEach(function(e){
+    e.addEventListener("click", function(){ ntEditing = null; ntRenderAll(); }); });
+}
+document.addEventListener("DOMContentLoaded", function(){
+  var pb = document.getElementById("ntPinNew");
+  if(pb) pb.addEventListener("click", function(){
+    ntPinNew = !ntPinNew; pb.classList.toggle("on", ntPinNew);
+  });
+  ntRenderAll();
+});
+</script>
+<script>
+// ===== Places to go + Reels to film =====
+var PL_KEY = "chengduTripPlaces_v1";
+var RL_KEY = "chengduTripReels_v2";
+
+/* Seeded from the itinerary: each place lists every day it actually fits,
+   so a missed window has a fallback rather than being lost. */
+function plDefaults(){
+  return {places:[
+    {id:"pl1", seeded:true, done:false, note:"",
+     name:"HUMAN MADE", nameZh:"HUMAN MADE",
+     what:"Nigo's brand — tees, cardigans, the duck/tiger graphics. Shibuya PARCO branch is the closest one to the Crossing and the latest-closing.",
+     whatZh:"Nigo 的牌子 — T恤、开襟毛衣、鸭子和老虎图案。渋谷 PARCO 店离十字路口最近，也关得最晚。",
+     slots:[
+       {day:6, label:"D6 · Shibuya hour, 15:30", labelZh:"第6天 · 涩谷自由时间 15:30",
+        detail:"Shibuya PARCO 1F (Udagawa-cho 15-1), ~6 min NW of the Crossing, open till 21:00. PART 1 + PART 2 since the Sept 2025 refit.",
+        detailZh:"渋谷 PARCO 1F（宇田川町 15-1），十字路口西北约 6 分钟，营业到 21:00。2025年9月改装后分 PART 1 / PART 2。"},
+       {day:6, label:"D6 · instead of Nanaya", labelZh:"第6天 · 取代 Nanaya",
+        detail:"Harajuku Laforet 1F (11:00–20:00) or the OFFLINE STORE at Jingumae 2-6-6 (11:00–19:00, has a Blue Bottle counter). Both are north, the opposite way from Nanaya.",
+        detailZh:"原宿 Laforet 1F（11:00–20:00）或神宮前 2-6-6 的 OFFLINE STORE（11:00–19:00，附 Blue Bottle）。两家都在北边，跟 Nanaya 反方向。"}
+     ],
+     warn:"A much bigger HUMAN MADE TOKYO flagship (Jingumae 6-25-10, Harajuku) was announced for 2026 — check if it has opened before you pick a branch.",
+     warnZh:"更大的 HUMAN MADE TOKYO 旗舰店（神宮前 6-25-10，原宿）宣布 2026 年开幕 — 出发前查一下开了没有。"},
+
+    {id:"pl2", seeded:true, done:false, note:"",
+     name:"豆虎 (Mametora) coffee roastery", nameZh:"豆虎 咖啡焙煎所",
+     what:"Order-roast specialist — they roast your beans to one of five levels while you wait. ~25 kinds. Also does a mocha-rich soft serve and coffee gelato.",
+     whatZh:"点单现烘的咖啡专门店 — 现场按五个烘焙度帮你烘豆，约 25 种豆子。也有摩卡浓郁的软冰淇淋和咖啡意式冰。",
+     slots:[
+       {day:6, label:"D6 · Aoyama branch, on the Nanaya walk", labelZh:"第6天 · 青山店，就在去 Nanaya 的路上",
+        detail:"Shibuya 1-1-10, New Heights Aoyama 104 — on Aoyama-dōri, ~7 min from Shibuya station and directly on the 13-min walk to Nanaya. Listed 11:00–21:00 (their Instagram says 10:00–20:00 — confirm on the day). This is the easy one: it costs almost no extra time.",
+        detailZh:"渋谷 1-1-10 ニューハイツ青山 104 — 在青山通上，离涩谷站约 7 分钟，正好在去 Nanaya 那段 13 分钟步行路上。资料写 11:00–21:00（Instagram 写 10:00–20:00，当天再确认）。这家最省事，几乎不用多花时间。"},
+       {day:6, label:"D6 · as your 'pick ONE' coffee", labelZh:"第6天 · 当作「只选一家」的咖啡",
+        detail:"Swap it in for About Life or Chatei Hatou. Faster than Hatou's 30-min hand-pour, and you leave with beans instead of just a cup.",
+        detailZh:"可以取代 About Life 或茶亭羽當。比羽當那杯要 30 分钟的手冲快，而且还能带豆子回去。"}
+     ],
+     warn:"Mametora has publicly warned that people resell fake 豆虎 beans on Xiaohongshu — buy in the shop, not from a RED seller.",
+     warnZh:"豆虎官网公告过：小红书上有人冒用豆虎名义卖假豆 — 请到店里买，不要向小红书卖家买。"},
+
+    {id:"pl3", seeded:true, done:false, note:"",
+     name:"On Store (Swiss running shoes)", nameZh:"On 昂跑门店",
+     what:"Three floors on Cat Street with an indoor run track, gait analysis and a foot scan — they fit you properly rather than just selling you a box.",
+     whatZh:"猫街上三层楼，店内有跑道、跑姿分析和足型扫描 — 会帮你正式挑鞋，不是随便卖你一双。",
+     slots:[
+       {day:6, label:"D6 · Cat Street, Harajuku", labelZh:"第6天 · 原宿猫街",
+        detail:"Jingumae 5-17-27, daily 11:00–20:00, between the Burton and Paul Smith shops. ~15 min north of the Crossing — this one genuinely competes with Nanaya for the same hour, so pick one.",
+        detailZh:"神宮前 5-17-27，每天 11:00–20:00，在 Burton 和 Paul Smith 之间。十字路口往北约 15 分钟 — 这家会跟 Nanaya 抢同一个小时，只能选一个。"},
+       {day:7, label:"D7 · Ginza, if you take the ALT PLAN", labelZh:"第7天 · 银座（走替代方案时）",
+        detail:"On Ginza, 4-3-1 Ginza, 10:00–22:00 — the longest hours of any branch, right by the Ginza 4-chome crossing and a short walk from GINZA SIX. The relaxed option: your alt-plan afternoon already sits in this exact block.",
+        detailZh:"On 銀座，銀座 4-3-1，10:00–22:00 — 所有分店里营业最久的，就在银座四丁目路口旁，走去 GINZA SIX 很近。这是最轻松的选择：替代方案的下午本来就在这一带。"},
+       {day:7, label:"D7 · Shisui Outlets, only as a long shot", labelZh:"第7天 · 酒々井 Outlet（机会不大）",
+        detail:"If you keep the tour plan instead. On rarely appears at Japanese outlets, so treat this as a bonus, not a plan.",
+        detailZh:"如果照原本团行程走。On 很少进日本 outlet，所以只能当意外收获，不要当计划。"}
+     ],
+     warn:"", warnZh:""}
+  ]};
+}
+
+function rlDefaults(){
+  return {reels:[
+  ]};
+}
+
+/* Carry a previous save forward: keep every tick and note by matching the
+   name, then add whatever the new default list introduced. */
+function rlMigrate(old){
+  var def = rlDefaults();
+  var byName = {};
+  if(old && Object.prototype.toString.call(old.reels) === "[object Array]"){
+    old.reels.forEach(function(r){ if(r && r.name) byName[r.name] = r; });
+  }
+  def.reels = def.reels.map(function(r){
+    var prev = byName[r.name];
+    if(prev){
+      r.done = !!prev.done;
+      r.note = prev.note || "";
+      if(prev.url) r.url = prev.url;
+      delete byName[r.name];
+    }
+    return r;
+  });
+  Object.keys(byName).forEach(function(k){
+    var r = byName[k];
+    def.reels.push({id: r.id || ("rl" + Math.random().toString(36).slice(2)),
+                    seeded: false, done: !!r.done, note: r.note || "",
+                    name: r.name, url: r.url || ""});
+  });
+  return def;
+}
+
+/* ---- shared tiny store ---- */
+function xLoad(key, defFn, listName){
+  try{
+    var raw = localStorage.getItem(key);
+    if(!raw) return defFn();
+    var d = JSON.parse(raw);
+    if(!d || Object.prototype.toString.call(d[listName]) !== "[object Array]" || !d[listName].length) return defFn();
+    return d;
+  }catch(e){ return defFn(); }
+}
+function xEsc(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+var plData = xLoad(PL_KEY, plDefaults, "places");
+var rlData = (function(){
+  try{
+    var raw = localStorage.getItem(RL_KEY);
+    if(raw){
+      var cur = JSON.parse(raw);
+      if(cur && Object.prototype.toString.call(cur.reels) === "[object Array]" && cur.reels.length) return cur;
+    }
+    var v1 = localStorage.getItem("chengduTripReels_v1");
+    if(v1) return rlMigrate(JSON.parse(v1));
+  }catch(e){}
+  return rlDefaults();
+})();
+function plSave(){ try{ localStorage.setItem(PL_KEY, JSON.stringify(plData)); }catch(e){} }
+function rlSave(){ try{ localStorage.setItem(RL_KEY, JSON.stringify(rlData)); }catch(e){} }
+
+function xName(o){ return (LANG==="zh" && o.nameZh) ? o.nameZh : o.name; }
+
+/* ---- places ---- */
+function plToggle(id){
+  plData.places.forEach(function(p){ if(p.id===id) p.done = !p.done; });
+  plSave(); plRenderAll();
+}
+function plNote(id, v){
+  plData.places.forEach(function(p){ if(p.id===id) p.note = v; });
+  plSave();
+}
+function plDelete(id){
+  if(!confirm(T("Delete this?"))) return;
+  plData.places = plData.places.filter(function(p){return p.id!==id;});
+  plSave(); plRenderAll();
+}
+function plAdd(){
+  var inp = document.getElementById("plNew");
+  var v = (inp.value||"").trim();
+  if(!v) return;
+  var o = {id:"pl"+Date.now().toString(36), seeded:false, done:false, note:"",
+           name:v, nameZh:"", what:"", whatZh:"", slots:[], warn:"", warnZh:""};
+  if(LANG==="zh") o.nameZh = v;
+  plData.places.push(o);
+  inp.value = "";
+  plSave(); plRenderAll();
+}
+function plRenderAll(){
+  var body = document.getElementById("plBody");
+  if(!body) return;
+  var html = plData.places.map(function(p){
+    var what = (LANG==="zh" && p.whatZh) ? p.whatZh : p.what;
+    var warn = (LANG==="zh" && p.warnZh) ? p.warnZh : p.warn;
+    var slots = (p.slots||[]).map(function(s){
+      var lab = (LANG==="zh" && s.labelZh) ? s.labelZh : s.label;
+      var det = (LANG==="zh" && s.detailZh) ? s.detailZh : s.detail;
+      return '<div class="pl-slot"><span class="pl-day">D' + s.day + '</span>' +
+             '<div><b>' + xEsc(lab) + '</b><br><span>' + xEsc(det) + '</span></div></div>';
+    }).join("");
+    return '<div class="pl-card' + (p.done ? ' is-done' : '') + '">' +
+      '<div class="pl-head">' +
+        '<button class="pl-tick' + (p.done?' on':'') + '" data-pltog="' + p.id + '">' + (p.done ? "✓ " + T("Been") : T("Not yet")) + '</button>' +
+        '<h4>' + xEsc(xName(p)) + '</h4>' +
+        '<span class="pl-x" data-pldel="' + p.id + '" role="button" tabindex="0" title="' + T("Remove") + '">×</span>' +
+      '</div>' +
+      (what ? '<p class="pl-what">' + xEsc(what) + '</p>' : '') +
+      (slots ? '<div class="pl-slots"><div class="pl-slabel">' + T("Possible days") + '</div>' + slots + '</div>' : '') +
+      (warn ? '<div class="pl-warn">⚠ ' + xEsc(warn) + '</div>' : '') +
+      '<input type="text" class="pl-note" value="' + xEsc(p.note) + '" data-plnote="' + p.id + '" placeholder="' + T("note") + '">' +
+    '</div>';
+  }).join("");
+  html += '<div class="pk-add" style="margin-left:0">' +
+    '<input id="plNew" placeholder="' + T("Add your own place") + '">' +
+    '<button id="plAddBtn">' + T("Add") + '</button></div>';
+  body.innerHTML = html;
+  body.querySelectorAll("[data-pltog]").forEach(function(el){
+    el.addEventListener("click", function(){ plToggle(el.getAttribute("data-pltog")); });
+  });
+  body.querySelectorAll("[data-plnote]").forEach(function(el){
+    el.addEventListener("input", function(){ plNote(el.getAttribute("data-plnote"), el.value); });
+  });
+  body.querySelectorAll("[data-pldel]").forEach(function(el){
+    el.addEventListener("click", function(){ plDelete(el.getAttribute("data-pldel")); });
+  });
+  var ab = document.getElementById("plAddBtn");
+  if(ab) ab.addEventListener("click", plAdd);
+  var ai = document.getElementById("plNew");
+  if(ai) ai.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); plAdd(); } });
+}
+
+/* ---- reels ---- */
+function rlToggle(id){
+  rlData.reels.forEach(function(r){ if(r.id===id) r.done = !r.done; });
+  rlSave(); rlRenderAll();
+}
+function rlNote(id, v){
+  rlData.reels.forEach(function(r){ if(r.id===id) r.note = v; });
+  rlSave();
+}
+function rlDelete(id){
+  if(!confirm(T("Delete this?"))) return;
+  rlData.reels = rlData.reels.filter(function(r){return r.id!==id;});
+  rlSave(); rlRenderAll();
+}
+function rlAdd(){
+  var n = document.getElementById("rlNewName");
+  var u = document.getElementById("rlNewUrl");
+  var name = (n.value||"").trim(), url = (u.value||"").trim();
+  if(!name && !url) return;
+  rlData.reels.push({id:"rl"+Date.now().toString(36), seeded:false, done:false, note:"",
+    name: name || url, url:url});
+  n.value = ""; u.value = "";
+  rlSave(); rlRenderAll();
+}
+function rlRenderAll(){
+  var body = document.getElementById("rlBody");
+  if(!body) return;
+  var html = rlData.reels.map(function(r){
+    var safe = /^https?:\/\//i.test(r.url||"") ? r.url : "";
+    return '<div class="rl-card' + (r.done ? ' is-done' : '') + '">' +
+      '<div class="rl-head">' +
+        '<button class="pl-tick' + (r.done?' on':'') + '" data-rltog="' + r.id + '">' + (r.done ? "✓ " + T("Filmed") : T("To film")) + '</button>' +
+        '<h4>' + xEsc(xName(r)) + '</h4>' +
+        (safe ? '<a class="rl-link" href="' + xEsc(safe) + '" target="_blank" rel="noopener noreferrer">🔗 ' + T("Open link") + '</a>' : '') +
+        '<span class="pl-x" data-rldel="' + r.id + '" role="button" tabindex="0" title="' + T("Remove") + '">×</span>' +
+      '</div>' +
+      '<input type="text" class="pl-note" value="' + xEsc(r.note) + '" data-rlnote="' + r.id + '" placeholder="' + T("note") + '">' +
+    '</div>';
+  }).join("");
+  html += '<div class="rl-add">' +
+    '<input id="rlNewName" placeholder="' + T("Name it") + '">' +
+    '<input id="rlNewUrl" placeholder="' + T("Paste the link") + '">' +
+    '<button id="rlAddBtn">' + T("Add") + '</button></div>';
+  body.innerHTML = html;
+  body.querySelectorAll("[data-rltog]").forEach(function(el){
+    el.addEventListener("click", function(){ rlToggle(el.getAttribute("data-rltog")); });
+  });
+  body.querySelectorAll("[data-rlnote]").forEach(function(el){
+    el.addEventListener("input", function(){ rlNote(el.getAttribute("data-rlnote"), el.value); });
+  });
+  body.querySelectorAll("[data-rldel]").forEach(function(el){
+    el.addEventListener("click", function(){ rlDelete(el.getAttribute("data-rldel")); });
+  });
+  var ab = document.getElementById("rlAddBtn");
+  if(ab) ab.addEventListener("click", rlAdd);
+  ["rlNewName","rlNewUrl"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); rlAdd(); } });
+  });
+}
+document.addEventListener("DOMContentLoaded", function(){ rlRenderAll(); });
+</script>
+<script>
+// ===== My spending (personal, this device only) =====
+var MY_KEY = "chengduTripMine_v1";
+
+function myDefaults(){
+  return {
+    rate: "",            /* MYR per 100 CNY, typed by the user */
+    funds: [],           /* {id, pay:"cash"|"wise", cur, amount, note} */
+    spends: []           /* {id, desc, amount, cur, pay, cat, daigou, who, budget, remark} */
+  };
+}
+function myNormalise(d){
+  var out = myDefaults();
+  if(!d || typeof d !== "object") return out;
+  out.rate = (d.rate === undefined || d.rate === null) ? "" : String(d.rate);
+  function arr(v){ return Object.prototype.toString.call(v) === "[object Array]" ? v : []; }
+  arr(d.funds).forEach(function(f){
+    var a = parseFloat(f && f.amount);
+    if(!a || a <= 0) return;
+    out.funds.push({id: f.id || myId(), pay: f.pay === "wise" ? "wise" : "cash",
+                    cur: SP_CURS.indexOf(f.cur) > -1 ? f.cur : "CNY",
+                    amount: a, note: f.note || ""});
+  });
+  arr(d.spends).forEach(function(s){
+    var a = parseFloat(s && s.amount);
+    if(!a || a <= 0) return;
+    out.spends.push({id: s.id || myId(), desc: s.desc || "", amount: a,
+                     cur: SP_CURS.indexOf(s.cur) > -1 ? s.cur : "CNY",
+                     pay: s.pay === "wise" ? "wise" : "cash",
+                     cat: s.cat || "other",
+                     daigou: !!s.daigou, who: s.who || "",
+                     budget: (s.budget === undefined || s.budget === null) ? "" : String(s.budget),
+                     remark: s.remark || ""});
+  });
+  return out;
+}
+function myId(){ return "m" + Date.now() + Math.floor(Math.random()*1000); }
+function myLoad(){
+  try{
+    var raw = localStorage.getItem(MY_KEY);
+    return raw ? myNormalise(JSON.parse(raw)) : myDefaults();
+  }catch(e){ return myDefaults(); }
+}
+function mySave(){ try{ localStorage.setItem(MY_KEY, JSON.stringify(myData)); }catch(e){} }
+var myData = myLoad();
+
+var MY_CATS = ["food","shopping","transport","daigou","other"];
+function myCatLabel(c){
+  return T({food:"Food", shopping:"Shopping", transport:"Transport",
+            daigou:"\u4ee3\u8d2d", other:"Other"}[c] || "Other");
+}
+function myEsc(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+/* The user's own rate, as MYR per 100 JPY. Everything converts through this. */
+function myRate(){
+  var r = parseFloat(myData.rate);
+  return (r && r > 0) ? r : 0;
+}
+function myToMYR(amount, cur){
+  if(cur === "MYR") return amount;
+  if(cur === "CNY"){ var r = myRate(); return r ? amount * r / 100 : null; }
+  return null;   /* SGD has no user rate; shown unconverted */
+}
+function myFmtMYR(v){
+  return (v === null) ? "\u2014" : "RM" + v.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function myVal(id){ var e = document.getElementById(id); return e ? e.value.trim() : ""; }
+function mySetRate(){
+  myData.rate = myVal("myRate");
+  mySave(); myRenderAll();
+}
+function myAddFund(){
+  var a = parseFloat(myVal("myFundAmt"));
+  if(!a || a <= 0){ alert(T("Enter how much you brought.")); return; }
+  myData.funds.push({id: myId(), pay: myVal("myFundPay") || "cash",
+                     cur: myVal("myFundCur") || "CNY", amount: a, note: myVal("myFundNote")});
+  ["myFundAmt","myFundNote"].forEach(function(k){ var e=document.getElementById(k); if(e) e.value=""; });
+  mySave(); myRenderAll();
+}
+function myAddSpend(){
+  var desc = myVal("mySpDesc"), a = parseFloat(myVal("mySpAmt"));
+  if(!desc || !a || a <= 0){ alert(T("Say what it was for, and how much.")); return; }
+  var cat = myVal("mySpCat") || "other";
+  myData.spends.push({id: myId(), desc: desc, amount: a,
+                      cur: myVal("mySpCur") || "CNY", pay: myVal("mySpPay") || "cash",
+                      cat: cat, daigou: cat === "daigou",
+                      who: myVal("mySpWho"), budget: myVal("mySpBudget"), remark: myVal("mySpRemark")});
+  ["mySpDesc","mySpAmt","mySpWho","mySpBudget","mySpRemark"].forEach(function(k){
+    var e=document.getElementById(k); if(e) e.value="";
+  });
+  mySave(); myRenderAll();
+}
+function myDel(id){
+  var it = null;
+  myData.spends.forEach(function(s){ if(s.id === id) it = s; });
+  if(it && !confirm(T("Delete this?") + "\n\n" + it.desc + " \u00b7 " + spFmt(it.amount, it.cur))) return;
+  myData.spends = myData.spends.filter(function(s){ return s.id !== id; });
+  myData.funds  = myData.funds.filter(function(f){ return f.id !== id; });
+  mySave(); myRenderAll();
+}
+function myReset(){
+  if(!confirm(T("Clear everything in My spending on this device?"))) return;
+  myData = myDefaults(); mySave(); myRenderAll();
+}
+/* quick "what is this in ringgit" check at the till */
+function myCalc(){
+  var a = parseFloat(myVal("myCalcAmt"));
+  var out = document.getElementById("myCalcOut");
+  if(!out) return;
+  if(!a || a <= 0){ out.innerHTML = ""; return; }
+  var r = myRate();
+  if(!r){ out.innerHTML = '<span class="my-warn">' + T("Set your rate first.") + '</span>'; return; }
+  out.innerHTML = '<b>' + spFmt(a, "CNY") + '</b> = <b class="my-big">' + myFmtMYR(a * r / 100) + '</b>';
+}
+
+function myRenderAll(){
+  try{ myRenderInner(); }
+  catch(err){
+    var b = document.getElementById("myBody");
+    if(b) b.innerHTML = '<div style="color:var(--red)">' + T("Couldn\u2019t draw this:") + ' ' + myEsc(err.message) + '</div>';
+  }
+}
+function myRenderInner(){
+  var rl = document.getElementById("myRate");
+  if(rl && document.activeElement !== rl) rl.value = myData.rate;
+
+  /* totals per payment method, in their own currency */
+  var broughtBy = {cash:{}, wise:{}}, spentBy = {cash:{}, wise:{}};
+  SP_CURS.forEach(function(c){ broughtBy.cash[c]=0; broughtBy.wise[c]=0; spentBy.cash[c]=0; spentBy.wise[c]=0; });
+  myData.funds.forEach(function(f){ broughtBy[f.pay][f.cur] += f.amount; });
+  myData.spends.forEach(function(s){ spentBy[s.pay][s.cur] += s.amount; });
+
+  var box = document.getElementById("myBudget");
+  box.innerHTML = "";
+  ["cash","wise"].forEach(function(pay){
+    var used = SP_CURS.filter(function(c){ return broughtBy[pay][c] > 0 || spentBy[pay][c] > 0; });
+    if(!used.length) return;
+    var card = document.createElement("div");
+    card.className = "my-card";
+    var h = '<div class="my-h">' + (pay === "cash" ? "💴 " + T("Cash") : "💳 " + T("Wise / card")) + '</div>';
+    used.forEach(function(c){
+      var left = broughtBy[pay][c] - spentBy[pay][c];
+      h += '<div class="my-big ' + (left < 0 ? "neg" : "") + '">' + spFmt(left, c)
+        +  '<span>' + T("left") + ' \u00b7 ' + c + '</span></div>'
+        +  '<div class="my-sub"><span>' + T("brought") + '</span><span>' + spFmt(broughtBy[pay][c], c) + '</span></div>'
+        +  '<div class="my-sub"><span>' + T("spent") + '</span><span>\u2212' + spFmt(spentBy[pay][c], c) + '</span></div>';
+      var m = myToMYR(left, c);
+      if(m !== null && c !== "MYR"){
+        h += '<div class="my-note">\u2248 ' + myFmtMYR(m) + ' ' + T("at your rate") + '</div>';
+      }
+      if(left < 0){
+        h += '<div class="my-warn">\u26a0 ' + T("You\u2019ve spent more than you logged bringing \u2014 add the rest under Money in.") + '</div>';
+      }
+    });
+    card.innerHTML = h;
+    box.appendChild(card);
+  });
+  if(!box.innerHTML){
+    box.innerHTML = '<div style="color:var(--mute);font-size:12.5px">' + T("Add what you brought to see the budget.") + '</div>';
+  }
+
+  /* by category */
+  var cbox = document.getElementById("myCats");
+  var byCat = {}; MY_CATS.forEach(function(c){ byCat[c] = {}; });
+  myData.spends.forEach(function(s){
+    byCat[s.cat] = byCat[s.cat] || {};
+    byCat[s.cat][s.cur] = (byCat[s.cat][s.cur] || 0) + s.amount;
+  });
+  var rows = "";
+  MY_CATS.forEach(function(c){
+    var curs = Object.keys(byCat[c] || {}).filter(function(k){ return byCat[c][k] > 0; });
+    if(!curs.length) return;
+    rows += '<tr><td>' + myCatLabel(c) + '</td><td>'
+         +  curs.map(function(k){ return spFmt(byCat[c][k], k); }).join(" + ") + '</td></tr>';
+  });
+  /* Totals. 代购 is money fronted for someone else, so it is also shown
+     separately — the "yours" line is what the trip actually cost you. */
+  var totAll = {}, totDg = {};
+  myData.spends.forEach(function(s){
+    totAll[s.cur] = (totAll[s.cur] || 0) + s.amount;
+    if(s.daigou) totDg[s.cur] = (totDg[s.cur] || 0) + s.amount;
+  });
+  function myTotCell(bag){
+    var curs = Object.keys(bag).filter(function(k){ return bag[k] > 0; });
+    if(!curs.length) return "";
+    var txt = curs.map(function(k){ return spFmt(bag[k], k); }).join(" + ");
+    var myr = 0, all = true;
+    curs.forEach(function(k){
+      var v = myToMYR(bag[k], k);
+      if(v === null) all = false; else myr += v;
+    });
+    return txt + (all ? '<span class="my-eq">\u2248 ' + myFmtMYR(myr) + '</span>' : '');
+  }
+  var totRows = "";
+  if(rows){
+    totRows = '<tr class="my-tot"><td>' + T("Total spent") + '</td><td>' + myTotCell(totAll) + '</td></tr>';
+    if(Object.keys(totDg).length){
+      var yours = {};
+      Object.keys(totAll).forEach(function(k){ yours[k] = totAll[k] - (totDg[k] || 0); });
+      totRows += '<tr class="my-sub"><td>\u2014 \u4ee3\u8d2d, ' + T("reimbursed") + '</td><td>' + myTotCell(totDg) + '</td></tr>'
+               + '<tr class="my-sub"><td>\u2014 ' + T("actually yours") + '</td><td>' + myTotCell(yours) + '</td></tr>';
+    }
+  }
+  cbox.innerHTML = rows
+    ? '<table class="my-tbl"><tr><th>' + T("Category") + '</th><th>' + T("Spent") + '</th></tr>' + rows + totRows + '</table>'
+    : '<div style="color:var(--mute);font-size:12.5px">' + T("Nothing logged yet.") + '</div>';
+
+  /* 代购 tracker: budget vs actual */
+  var dbox = document.getElementById("myDaigou");
+  var dg = myData.spends.filter(function(s){ return s.daigou; });
+  if(!dg.length){
+    dbox.innerHTML = '<div style="color:var(--mute);font-size:12.5px">' + T("No \u4ee3\u8d2d items yet.") + '</div>';
+  } else {
+    var h = '<table class="my-tbl"><tr><th>' + T("Item") + '</th><th>' + T("For") + '</th><th>'
+          + T("Budget") + '</th><th>' + T("Paid") + '</th></tr>';
+    dg.forEach(function(s){
+      var b = parseFloat(s.budget);
+      var over = (b && s.amount > b);
+      h += '<tr><td>' + myEsc(s.desc) + '</td><td>' + myEsc(s.who || "\u2014") + '</td><td>'
+        +  (b ? spFmt(b, s.cur) : "\u2014") + '</td><td class="' + (over ? "my-over" : "my-ok") + '">'
+        +  spFmt(s.amount, s.cur) + (over ? " \u26a0" : "") + '</td></tr>';
+    });
+    h += '</table>';
+    if(dg.some(function(s){ var b = parseFloat(s.budget); return b && s.amount > b; })){
+      h += '<div class="my-warn">\u26a0 ' + T("Marked items went over the budget you were given.") + '</div>';
+    }
+    dbox.innerHTML = h;
+  }
+
+  /* the log */
+  var log = document.getElementById("myLog");
+  log.innerHTML = "";
+  var all = myData.funds.map(function(f){ return {kind:"in", o:f}; })
+        .concat(myData.spends.map(function(s){ return {kind:"out", o:s}; }));
+  if(!all.length){
+    log.innerHTML = '<div style="color:var(--mute);font-size:12.5px">' + T("Nothing logged yet.") + '</div>';
+  } else {
+    all.reverse().forEach(function(e){
+      var o = e.o, row = document.createElement("div");
+      row.className = "my-row";
+      var tag = e.kind === "in"
+        ? '<span class="my-tag in">' + T("IN") + '</span>'
+        : '<span class="my-tag ' + o.pay + '">' + (o.pay === "cash" ? T("CASH") : T("WISE")) + '</span>';
+      var title = e.kind === "in"
+        ? ('<b>' + T("Money in") + '</b> ' + (o.note ? myEsc(o.note) : ""))
+        : ('<b>' + myEsc(o.desc) + '</b>' + (o.daigou ? ' <span class="my-dg">\u4ee3\u8d2d</span>' : ''));
+      var sub = "";
+      if(e.kind === "out"){
+        var bits = [myCatLabel(o.cat)];
+        if(o.who) bits.push(T("for") + " " + myEsc(o.who));
+        var m = myToMYR(o.amount, o.cur);
+        if(m !== null && o.cur !== "MYR") bits.push("\u2248 " + myFmtMYR(m));
+        sub = '<div class="my-sm">' + bits.join(" \u00b7 ") + '</div>'
+            + (o.remark ? '<div class="my-rem">\ud83d\udcac ' + myEsc(o.remark) + '</div>' : '');
+      }
+      row.innerHTML = '<div class="my-l">' + tag + '<div>' + title + sub + '</div></div>'
+        + '<div class="my-r"><span class="my-amt ' + e.kind + '">'
+        + (e.kind === "in" ? "+" : "\u2212") + spFmt(o.amount, o.cur) + '</span>'
+        + '<span class="my-x" data-mydel="' + o.id + '">\u00d7</span></div>';
+      log.appendChild(row);
+    });
+    log.querySelectorAll("[data-mydel]").forEach(function(x){
+      x.addEventListener("click", function(){ myDel(this.getAttribute("data-mydel")); });
+    });
+  }
+  myCalc();
+}
+document.addEventListener("DOMContentLoaded", myRenderAll);
+
+/* 代购 needs two extra fields; everything else doesn't. */
+function myToggleDG(){
+  var sel = document.getElementById("mySpCat");
+  var box = document.getElementById("myDGFields");
+  if(sel && box) box.style.display = (sel.value === "daigou") ? "" : "none";
+}
 </script>
 </body>
 </html>
