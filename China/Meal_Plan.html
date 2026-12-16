@@ -58,6 +58,13 @@ a.ochip{color:var(--blue);text-decoration:none}
 .odesc{font-size:12.5px;line-height:1.6;margin-top:6px}
 .ophoto{margin-top:7px}
 .ophoto img{max-width:100%;border-radius:8px;display:block}
+.ed span{display:flex;align-items:center;gap:7px}
+.ptag{font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:.03em;color:var(--matcha);
+border:1px solid var(--konline);background:var(--kon);border-radius:20px;padding:1px 8px;text-transform:none}
+.ptag.link{color:var(--blue);border-color:#b9cdea;background:#eaf1fb}
+[data-theme="dark"] .ptag.link{background:#16233a;border-color:#2b3c60}
+.ophoto img{max-height:220px;object-fit:cover;width:100%}
+
 .ed{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:grid;gap:6px}
 .ed label{display:block}
 .ed span{display:block;font-size:9.5px;font-weight:900;letter-spacing:.05em;color:var(--mute);text-transform:uppercase;margin-bottom:2px}
@@ -256,6 +263,16 @@ function f(o, k, labEn, labZh, ph, area){
     + (area ? 'rows="2"' : '') + ' placeholder="'+esc(ph)+'"'
     + (area ? '>'+esc(o[k])+'</textarea>' : ' value="'+esc(o[k])+'">') + '</label>';
 }
+function photoField(o){
+  var v = o.photo || "", isData = /^data:image\//i.test(v);
+  var tag = isData
+    ? '<em class="ptag">\ud83d\uddbc ' + T("pasted","\u5df2\u7c98\u8d34") + ' \u00b7 ' + Math.round(v.length/1024) + ' kB</em>'
+    : (v ? '<em class="ptag link">\ud83d\udd17 ' + T("link","\u94fe\u63a5") + '</em>' : '');
+  return '<label><span>' + T("Photo","\u56fe\u7247") + tag + '</span>'
+    + '<input data-f="photo" data-id="' + o.id + '" placeholder="'
+    + esc(T("https://\u2026 or paste a screenshot here","https://\u2026 \u6216\u76f4\u63a5\u7c98\u8d34\u622a\u56fe"))
+    + '" value="' + esc(isData ? "" : v) + '"></label>';
+}
 function edHTML(o){
   return '<div class="ed">'
     + f(o,"name","What to eat","\u5403\u4ec0\u4e48","")
@@ -264,7 +281,7 @@ function edHTML(o){
     + f(o,"hours","Opening hours","\u8425\u4e1a\u65f6\u95f4","10:00\u201322:00")
     + f(o,"maplink","Map link","\u5730\u56fe\u94fe\u63a5","https://\u2026")
     + f(o,"links","Reference links","\u53c2\u8003\u94fe\u63a5","https://\u2026, https://\u2026")
-    + f(o,"photo","Photo URL","\u56fe\u7247\u94fe\u63a5","https://\u2026")
+    + photoField(o)
     + f(o,"by","Suggested by","\u8c01\u63d0\u7684","")
     + '</div>';
 }
@@ -308,6 +325,68 @@ function pickSlot(){
     save();
   }
 }
+
+
+/* ---------- photo: URL, or paste a screenshot ----------
+   Everything here is pushed as one JSON blob on every save, so a pasted
+   image has to stay small. A Google Sheets cell tops out at 50,000 chars
+   and an Excel export at 32,767, so the ceiling is well under both. */
+var PH_SIZES = [560, 460, 380, 300, 240];
+var PH_QS    = [0.70, 0.58, 0.48, 0.38];
+var PH_CAP   = 25000;
+
+function shrinkImage(file, cb){
+  var fr = new FileReader();
+  fr.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var best = null;
+      for(var s = 0; s < PH_SIZES.length && !best; s++){
+        var px = PH_SIZES[s];
+        var k = Math.min(1, px / Math.max(img.width, img.height));
+        var w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k));
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        var x = c.getContext("2d");
+        x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
+        x.drawImage(img, 0, 0, w, h);
+        for(var q = 0; q < PH_QS.length; q++){
+          var out = c.toDataURL("image/jpeg", PH_QS[q]);
+          if(out.length <= PH_CAP){ best = out; break; }
+        }
+      }
+      cb(best);
+    };
+    img.onerror = function(){ cb(null); };
+    img.src = fr.result;
+  };
+  fr.onerror = function(){ cb(null); };
+  fr.readAsDataURL(file);
+}
+
+document.addEventListener("paste", function(e){
+  var el = e.target;
+  if(!el || !el.getAttribute || el.getAttribute("data-f") !== "photo") return;
+  var cd = e.clipboardData || window.clipboardData;
+  if(!cd || !cd.items) return;
+  var file = null;
+  for(var i = 0; i < cd.items.length; i++){
+    var it = cd.items[i];
+    if(it.kind === "file" && /^image\//.test(it.type)){ file = it.getAsFile(); break; }
+  }
+  if(!file) return;                       /* plain text paste: leave it be */
+  e.preventDefault();
+  var id = el.getAttribute("data-id");
+  el.value = T("working…", "处理中…");
+  shrinkImage(file, function(dataUrl){
+    if(!dataUrl){
+      el.value = "";
+      alert(T("That image is too big even after shrinking. Try a smaller crop.",
+              "这张图压缩后还是太大。裁小一点再试。"));
+      return;
+    }
+    update(id, "photo", dataUrl);
+  });
+});
 
 /* ---------- sync ---------- */
 function setDot(cls, txt){
