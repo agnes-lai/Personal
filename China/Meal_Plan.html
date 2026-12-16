@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#16233e">
+<title>成都 · Meal plan</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="%2316233e"/><text x="32" y="46" font-size="36" text-anchor="middle">🍽</text></svg>'>
+<style>
+:root{--ink:#1c2431;--paper:#f6f5f1;--card:#fff;--line:#e4e1d8;--night:#16233e;--red:#c93a2e;
+--matcha:#20603a;--gold:#b98a2f;--goldbg:#fdf6e4;--mute:#6b7180;--kon:#e9f3ec;--konline:#bcd8c4;--blue:#1a56a8}
+[data-theme="dark"]{--ink:#e6eaf2;--paper:#12161e;--card:#1b2130;--line:#2f374a;--night:#0e1523;
+--mute:#9aa4b6;--goldbg:#2d2717;--kon:#16291f;--konline:#2f5742;--gold:#dcb254;--matcha:#4f9d72;--red:#d9584a;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",'Segoe UI',sans-serif;
+background:var(--paper);color:var(--ink);line-height:1.55;font-size:15px}
+.wrap{max-width:820px;margin:0 auto;padding:0 12px 70px}
+header{background:var(--night);color:#fff;padding:18px 14px 14px}
+header h1{font-size:18px;font-weight:900}
+header p{color:#aebbd8;font-size:12px;margin-top:5px}
+.hb{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.hb button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#dce7f6;
+border-radius:20px;padding:5px 12px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.sync{margin-left:auto;font-size:11px;color:#9fb4d6;display:flex;align-items:center;gap:5px}
+.dot{width:8px;height:8px;border-radius:50%;background:#7c8ba8}
+.dot.ok{background:#5ec07f}.dot.bad{background:#e06055}.dot.busy{background:#dcb254}
+nav.days{position:sticky;top:0;z-index:20;background:var(--night);display:flex;gap:5px;overflow-x:auto;padding:8px 12px;
+border-top:1px solid rgba(255,255,255,.12)}
+nav.days button{flex:0 0 auto;background:rgba(255,255,255,.08);border:none;color:#c8d4ec;border-radius:10px;
+padding:5px 10px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;line-height:1.25;text-align:center}
+nav.days button b{display:block;font-size:14px}
+nav.days button.on{background:#fff;color:var(--night)}
+.dayhead{margin:16px 0 10px}
+.dayhead .dd{font-size:12px;color:var(--mute);font-weight:700}
+.dayhead .dr{font-size:16px;font-weight:900;line-height:1.3}
+.slot{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:11px;overflow:hidden}
+.sh{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--goldbg);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sh .si{font-size:16px}
+.sh .sn{font-size:14px;font-weight:900}
+.sh .st{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sh .sx{margin-left:auto;display:flex;gap:6px}
+.sh .sx button{border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:20px;
+padding:3px 10px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.sh .sx button:hover{border-color:var(--gold);color:var(--gold)}
+.opts{padding:9px 12px 11px}
+.opt{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:7px;background:var(--paper)}
+.opt.done{border-left-color:var(--matcha);background:var(--kon)}
+.oh{display:flex;align-items:flex-start;gap:8px}
+.oh .ck{flex:0 0 auto;width:21px;height:21px;border:2px solid var(--line);border-radius:6px;background:var(--card);
+cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent;margin-top:1px}
+.opt.done .ck{background:var(--matcha);border-color:var(--matcha);color:#fff}
+.oh .on{flex:1;min-width:0;font-size:14px;font-weight:900;word-break:break-word}
+.opt.done .on{text-decoration:line-through;opacity:.72}
+.oh .om{display:flex;gap:5px}
+.oh .om button{border:none;background:none;color:#c2c7d2;font-size:14px;cursor:pointer;padding:0 2px;font-family:inherit}
+.oh .om button:hover{color:var(--red)}
+.oby{font-size:11px;color:var(--mute);margin-top:2px}
+.ochips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ochip{font-size:11.5px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:2px 9px}
+.ochip.hrs{color:var(--matcha);border-color:var(--konline);background:var(--kon)}
+a.ochip{color:var(--blue);text-decoration:none}
+.odesc{font-size:12.5px;line-height:1.6;margin-top:6px}
+.ophoto{margin-top:7px}
+.ophoto img{max-width:100%;border-radius:8px;display:block}
+.ed{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:grid;gap:6px}
+.ed label{display:block}
+.ed span{display:block;font-size:9.5px;font-weight:900;letter-spacing:.05em;color:var(--mute);text-transform:uppercase;margin-bottom:2px}
+.ed input,.ed textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:6px 9px;
+font-family:inherit;font-size:13px;background:var(--card);color:var(--ink);resize:vertical}
+.ed input:focus,.ed textarea:focus{outline:none;border-color:var(--gold)}
+.addopt{display:flex;gap:6px;margin-top:4px}
+.addopt input{flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-family:inherit;font-size:13px;
+background:var(--card);color:var(--ink)}
+.addopt button{border:none;border-radius:8px;padding:7px 14px;background:var(--night);color:#fff;
+font-family:inherit;font-weight:900;font-size:12.5px;cursor:pointer}
+.addslot{border:1px dashed var(--line);border-radius:11px;padding:10px 12px;background:none;width:100%;
+font-family:inherit;font-size:12.5px;font-weight:700;color:var(--mute);cursor:pointer;margin-bottom:14px}
+.addslot:hover{border-color:var(--gold);color:var(--gold)}
+.empty{font-size:12.5px;color:var(--mute);text-align:center;padding:10px 0}
+.note{background:#eaf1fb;border:1px solid #b9cdea;border-radius:9px;padding:10px 12px;font-size:12.5px;line-height:1.6;margin:12px 0}
+[data-theme="dark"] .note{background:#16233a;border-color:#2b3c60}
+footer{font-size:11.5px;color:var(--mute);margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+</style></head><body>
+<header>
+<h1 data-zh="成都 · 吃什么">Chengdu · what to eat</h1>
+<p data-zh="每一餐都可以放多个提议 · 大家都能改 · 自动同步">
+Several ideas per meal · everyone can edit · syncs automatically</p>
+<div class="hb">
+<button id="lang">中文</button><button id="theme">◐</button>
+<span class="sync"><span class="dot" id="dot"></span><span id="syncTxt">…</span></span>
+</div>
+</header>
+<nav class="days" id="dayNav"></nav>
+<div class="wrap"><div id="body"></div>
+<footer data-zh="编辑会自动存并同步给所有人 · 没网时先存在本机，有网了再传">
+Edits save and sync to everyone · offline changes are kept and sent when you’re back online</footer>
+</div>
+<script>
+/* ============================================================
+   Meal plan — synced through the same Apps Script as the guide.
+   The cloud payload is plain JSON (sheets: {Tab: rows}), so this
+   page needs no spreadsheet library at all.
+   ============================================================ */
+var API  = "https://script.google.com/macros/s/AKfycbwWgGpUQ8aYur0qzedP5dEg9GyZEE4LIjDtwCTktpc6k81pHVWUgsYgSp6RjWiKKAe6/exec";
+var LIST = "meals";                 /* the key in the Apps Script SHEETS config */
+var TAB  = "Meals";
+var LS_DATA = "chengduMeals_v1", LS_PW = "chengduMealsPw_v1", LS_BY = "chengduMealsBy_v1";
+var COLS = ["id","day","type","slot","label","time","name","by","done","desc","where","hours","maplink","links","photo"];
+
+var DAYS = [
+  {n:1, en:"Fri 16 Jan", zh:"1月16日 周五", ren:"Arrive Chengdu", rzh:"抵达成都"},
+  {n:2, en:"Sat 17 Jan", zh:"1月17日 周六", ren:"Chengdu → Bipenggou → Li County", rzh:"成都 → 毕棚沟 → 理县"},
+  {n:3, en:"Sun 18 Jan", zh:"1月18日 周日", ren:"Li County → Diexi → Songpan", rzh:"理县 → 叠溪 → 松潘"},
+  {n:4, en:"Mon 19 Jan", zh:"1月19日 周一", ren:"Jiuzhaigou", rzh:"九寨沟"},
+  {n:5, en:"Tue 20 Jan", zh:"1月20日 周二", ren:"Jiuzhaigou → Dujiangyan → Chengdu", rzh:"九寨沟 → 都江堰 → 成都"},
+  {n:6, en:"Wed 21 Jan", zh:"1月21日 周三", ren:"Chengdu · pandas, Dongjiao Memory", rzh:"成都 · 熊猫、东郊记忆"},
+  {n:7, en:"Thu 22 Jan", zh:"1月22日 周四", ren:"Chengdu · free day", rzh:"成都 · 自由活动"},
+  {n:8, en:"Fri 23 Jan", zh:"1月23日 周五", ren:"Fly home", rzh:"回家"}
+];
+var DEFAULT_SLOTS = [
+  {key:"b", icon:"\ud83c\udf73", en:"Breakfast", zh:"\u65e9\u9910", time:"08:00"},
+  {key:"l", icon:"\ud83c\udf5c", en:"Lunch",     zh:"\u5348\u9910", time:"12:30"},
+  {key:"d", icon:"\ud83c\udf72", en:"Dinner",    zh:"\u665a\u9910", time:"18:30"}
+];
+var EXTRA_SLOTS = [
+  {icon:"\u2615", en:"Tea time",  zh:"\u4e0b\u5348\u8336", time:"15:30"},
+  {icon:"\ud83c\udf61", en:"Snack",  zh:"\u5c0f\u5403",     time:"10:30"},
+  {icon:"\ud83c\udf5c", en:"Supper", zh:"\u5bb5\u591c",     time:"21:30"},
+  {icon:"\ud83c\udf7b", en:"Drinks", zh:"\u559d\u4e00\u676f", time:"20:30"}
+];
+
+var LANG = "en";
+function zh(){ return LANG === "zh"; }
+function T(e, c){ return zh() ? c : e; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function uid(){ return "m" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+/* ---------- state ---------- */
+var D = {rows:[], rev:0, dirty:false};
+var day = 1, openEd = null;
+
+function load(){
+  try{ var r = localStorage.getItem(LS_DATA); if(r){ var o = JSON.parse(r);
+    if(o && o.rows) D = {rows:o.rows, rev:o.rev||0, dirty:!!o.dirty}; } }catch(e){}
+}
+function save(){
+  D.dirty = true;
+  try{ localStorage.setItem(LS_DATA, JSON.stringify(D)); }catch(e){}
+  schedulePush(); render();
+}
+function saveQuiet(){ try{ localStorage.setItem(LS_DATA, JSON.stringify(D)); }catch(e){} }
+
+/* ---------- rows <-> objects ---------- */
+function toObj(r){ var o={}; COLS.forEach(function(c,i){ o[c] = r[i]==null?"":String(r[i]); }); return o; }
+function toRow(o){ return COLS.map(function(c){ return o[c]==null?"":o[c]; }); }
+function objs(){ return D.rows.map(toObj); }
+function setObjs(list){ D.rows = list.map(toRow); }
+
+function slotsFor(d){
+  var out = DEFAULT_SLOTS.map(function(s){
+    return {id:"d"+d+"-"+s.key, day:String(d), icon:s.icon,
+            label:T(s.en,s.zh), time:s.time, fixed:true};
+  });
+  objs().forEach(function(o){
+    if(o.type === "slot" && Number(o.day) === d){
+      out.push({id:o.id, day:o.day, icon:"\ud83c\udf74", label:o.label, time:o.time, fixed:false});
+    }
+  });
+  return out.sort(function(a,b){ return (a.time||"").localeCompare(b.time||""); });
+}
+function ideasFor(slotId){
+  return objs().filter(function(o){ return o.type === "idea" && o.slot === slotId; });
+}
+
+/* ---------- mutations ---------- */
+function addIdea(slotId, d, name){
+  name = (name||"").trim(); if(!name) return;
+  var who = localStorage.getItem(LS_BY) || "";
+  D.rows.push(toRow({id:uid(), day:String(d), type:"idea", slot:slotId, label:"", time:"",
+                     name:name, by:who, done:"", desc:"", where:"", hours:"", maplink:"", links:"", photo:""}));
+  save();
+}
+function addSlot(d, tpl){
+  var label = tpl ? T(tpl.en, tpl.zh) : prompt(T("Name this one \u2014 e.g. Tea time","\u8d77\u4e2a\u540d\u5b57 \u2014 \u4f8b\u5982\u4e0b\u5348\u8336"));
+  if(!label) return;
+  var time = tpl ? tpl.time : (prompt(T("Roughly what time? e.g. 15:30","\u5927\u6982\u51e0\u70b9\uff1f\u4f8b\u5982 15:30"), "15:30") || "15:30");
+  D.rows.push(toRow({id:uid(), day:String(d), type:"slot", slot:"", label:label, time:time,
+                     name:"", by:"", done:"", desc:"", where:"", hours:"", maplink:"", links:"", photo:""}));
+  save();
+}
+function update(id, field, val){
+  var list = objs();
+  for(var i=0;i<list.length;i++){ if(list[i].id === id){ list[i][field] = val; setObjs(list); save(); return; } }
+}
+function toggleDone(id){
+  var list = objs();
+  for(var i=0;i<list.length;i++){ if(list[i].id === id){ list[i].done = list[i].done ? "" : "Y"; setObjs(list); save(); return; } }
+}
+function del(id, isSlot){
+  var list = objs();
+  var n = isSlot ? list.filter(function(o){ return o.slot === id; }).length : 0;
+  var msg = isSlot
+    ? T("Remove this meal slot" + (n ? " and its " + n + " idea(s)" : "") + "?",
+        "\u5220\u6389\u8fd9\u4e00\u9910" + (n ? "\uff08\u8fde\u540c " + n + " \u4e2a\u63d0\u8bae\uff09" : "") + "\uff1f")
+    : T("Remove this idea?", "\u5220\u6389\u8fd9\u4e2a\u63d0\u8bae\uff1f");
+  if(!confirm(msg)) return;
+  list = list.filter(function(o){ return o.id !== id && !(isSlot && o.slot === id); });
+  setObjs(list); save();
+}
+
+/* ---------- render ---------- */
+function render(){
+  var nav = document.getElementById("dayNav");
+  nav.innerHTML = DAYS.map(function(d){
+    return '<button data-day="'+d.n+'"'+(d.n===day?' class="on"':'')+'><b>'+d.n+'</b>'
+         + esc(zh()?d.zh:d.en).replace(/^(\S+)\s/,'$1<br>')+'</button>';
+  }).join("");
+  var D0 = DAYS.filter(function(x){ return x.n === day; })[0];
+  var h = '<div class="dayhead"><div class="dd">'+esc(zh()?D0.zh:D0.en)+'</div>'
+        + '<div class="dr">'+esc(zh()?D0.rzh:D0.ren)+'</div></div>';
+  slotsFor(day).forEach(function(s){
+    var ideas = ideasFor(s.id);
+    h += '<div class="slot"><div class="sh"><span class="si">'+s.icon+'</span>'
+       + '<span class="sn">'+esc(s.label)+'</span><span class="st">'+esc(s.time)+'</span>'
+       + '<span class="sx">'
+       + (s.fixed ? '' : '<button data-delslot="'+s.id+'">'+T("remove","\u5220\u6389")+'</button>')
+       + '</span></div><div class="opts">';
+    if(!ideas.length) h += '<div class="empty">'+T("No ideas yet \u2014 add one below","\u8fd8\u6ca1\u6709\u63d0\u8bae \u2014 \u5728\u4e0b\u9762\u52a0")+'</div>';
+    ideas.forEach(function(o){ h += optHTML(o); });
+    h += '<div class="addopt"><input data-newopt="'+s.id+'" data-day="'+day+'" placeholder="'
+       + T("add an idea\u2026","\u52a0\u4e2a\u63d0\u8bae\u2026")+'">'
+       + '<button data-addopt="'+s.id+'">'+T("Add","\u52a0")+'</button></div>';
+    h += '</div></div>';
+  });
+  h += '<button class="addslot" data-addslot="1">+ '+T("add another meal \u2014 tea time, snack, supper\u2026","\u52a0\u4e00\u9910 \u2014 \u4e0b\u5348\u8336\u3001\u5c0f\u5403\u3001\u5bb5\u591c\u2026")+'</button>';
+  document.getElementById("body").innerHTML = h;
+}
+function optHTML(o){
+  var chips = "";
+  if(o.where) chips += '<span class="ochip">\ud83d\udccd '+esc(o.where)+'</span>';
+  if(o.hours) chips += '<span class="ochip hrs">\ud83d\udd52 '+esc(o.hours)+'</span>';
+  if(/^https?:\/\//i.test(o.maplink)) chips += '<a class="ochip" href="'+esc(o.maplink)+'" target="_blank" rel="noopener">\ud83d\uddfa '+T("Map","\u5730\u56fe")+'</a>';
+  (o.links||"").split(",").map(function(x){return x.trim();}).filter(function(x){return /^https?:\/\//i.test(x);})
+    .forEach(function(u,i){ chips += '<a class="ochip" href="'+esc(u)+'" target="_blank" rel="noopener">\ud83d\udd17 '+(i+1)+'</a>'; });
+  var ed = (openEd === o.id) ? edHTML(o) : "";
+  return '<div class="opt'+(o.done?" done":"")+'">'
+    + '<div class="oh"><div class="ck" data-done="'+o.id+'">\u2713</div>'
+    + '<div class="on">'+esc(o.name)+'</div>'
+    + '<div class="om"><button data-edit="'+o.id+'">\u270e</button>'
+    + '<button data-del="'+o.id+'">\u00d7</button></div></div>'
+    + (o.by ? '<div class="oby">'+T("suggested by ","\u7531 ")+esc(o.by)+T("","\u63d0\u8bae")+'</div>' : '')
+    + (chips ? '<div class="ochips">'+chips+'</div>' : '')
+    + (o.desc ? '<div class="odesc">'+esc(o.desc)+'</div>' : '')
+    + (o.photo ? '<div class="ophoto"><img src="'+esc(o.photo)+'" alt=""></div>' : '')
+    + ed + '</div>';
+}
+function f(o, k, labEn, labZh, ph, area){
+  var tag = area ? "textarea" : "input";
+  return '<label><span>'+T(labEn,labZh)+'</span><'+tag+' data-f="'+k+'" data-id="'+o.id+'" '
+    + (area ? 'rows="2"' : '') + ' placeholder="'+esc(ph)+'"'
+    + (area ? '>'+esc(o[k])+'</textarea>' : ' value="'+esc(o[k])+'">') + '</label>';
+}
+function edHTML(o){
+  return '<div class="ed">'
+    + f(o,"name","What to eat","\u5403\u4ec0\u4e48","")
+    + f(o,"desc","Description","\u8bf4\u660e","", true)
+    + f(o,"where","Where","\u5728\u54ea","")
+    + f(o,"hours","Opening hours","\u8425\u4e1a\u65f6\u95f4","10:00\u201322:00")
+    + f(o,"maplink","Map link","\u5730\u56fe\u94fe\u63a5","https://\u2026")
+    + f(o,"links","Reference links","\u53c2\u8003\u94fe\u63a5","https://\u2026, https://\u2026")
+    + f(o,"photo","Photo URL","\u56fe\u7247\u94fe\u63a5","https://\u2026")
+    + f(o,"by","Suggested by","\u8c01\u63d0\u7684","")
+    + '</div>';
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", function(e){
+  var t = e.target, a;
+  if((a = t.closest("[data-day]")) && a.tagName === "BUTTON"){ day = +a.getAttribute("data-day"); openEd = null; render(); return; }
+  if((a = t.closest("[data-done]"))){ toggleDone(a.getAttribute("data-done")); return; }
+  if((a = t.closest("[data-edit]"))){ var id=a.getAttribute("data-edit"); openEd = (openEd===id)?null:id; render(); return; }
+  if((a = t.closest("[data-del]"))){ del(a.getAttribute("data-del"), false); return; }
+  if((a = t.closest("[data-delslot]"))){ del(a.getAttribute("data-delslot"), true); return; }
+  if((a = t.closest("[data-addopt]"))){
+    var sid = a.getAttribute("data-addopt");
+    var inp = document.querySelector('[data-newopt="'+sid+'"]');
+    if(inp){ addIdea(sid, day, inp.value); inp.value=""; }
+    return;
+  }
+  if(t.closest("[data-addslot]")){ pickSlot(); return; }
+});
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  var inp = e.target.closest ? e.target.closest("[data-newopt]") : null;
+  if(inp){ e.preventDefault(); addIdea(inp.getAttribute("data-newopt"), day, inp.value); inp.value=""; }
+});
+document.addEventListener("change", function(e){
+  var el = e.target.closest ? e.target.closest("[data-f]") : null;
+  if(el) update(el.getAttribute("data-id"), el.getAttribute("data-f"), el.value);
+});
+function pickSlot(){
+  var names = EXTRA_SLOTS.map(function(s,i){ return (i+1)+") "+T(s.en,s.zh); }).join("  ");
+  var pick = prompt(T("Which one? "+names+"   or type your own name",
+                      "\u52a0\u54ea\u4e00\u9910\uff1f "+names+"   \u6216\u8005\u76f4\u63a5\u6253\u540d\u5b57"));
+  if(!pick) return;
+  var n = parseInt(pick,10);
+  if(n >= 1 && n <= EXTRA_SLOTS.length) addSlot(day, EXTRA_SLOTS[n-1]);
+  else {
+    var time = prompt(T("Roughly what time? e.g. 15:30","\u5927\u6982\u51e0\u70b9\uff1f\u4f8b\u5982 15:30"), "15:30") || "15:30";
+    D.rows.push(toRow({id:uid(), day:String(day), type:"slot", slot:"", label:pick.trim(), time:time,
+                       name:"", by:"", done:"", desc:"", where:"", hours:"", maplink:"", links:"", photo:""}));
+    save();
+  }
+}
+
+/* ---------- sync ---------- */
+function setDot(cls, txt){
+  var d = document.getElementById("dot"), s = document.getElementById("syncTxt");
+  if(d) d.className = "dot" + (cls ? " "+cls : "");
+  if(s) s.textContent = txt;
+}
+function pw(){
+  var p = localStorage.getItem(LS_PW);
+  if(!p){
+    p = prompt(T("Password for the shared list","\u5171\u4eab\u6e05\u5355\u7684\u5bc6\u7801"));
+    if(!p) return null;
+    localStorage.setItem(LS_PW, p.trim());
+    var who = prompt(T("Your name \u2014 so others see who suggested what","\u4f60\u7684\u540d\u5b57 \u2014 \u522b\u4eba\u624d\u77e5\u9053\u662f\u8c01\u63d0\u7684"));
+    if(who) localStorage.setItem(LS_BY, who.trim());
+    p = localStorage.getItem(LS_PW);
+  }
+  return p;
+}
+function pull(){
+  setDot("busy", T("checking\u2026","\u68c0\u67e5\u4e2d\u2026"));
+  fetch(API + "?list=" + LIST + "&t=" + Date.now(), {redirect:"follow"})
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      var p = res && (res[LIST] || res);
+      if(!p || p.error){ setDot("bad", T("can\u2019t reach the sheet","\u8fde\u4e0d\u4e0a\u8868\u683c")); return; }
+      var rows = (p.sheets && (p.sheets[TAB] || p.sheets.Meals)) || [];
+      if(rows.length && String(rows[0][0]).toLowerCase() === "id") rows = rows.slice(1);
+      if(D.dirty && Number(p.revision) === Number(D.rev)){ push(); return; }
+      D.rows = rows; D.rev = Number(p.revision)||0; D.dirty = false;
+      saveQuiet(); render();
+      setDot("ok", T("synced","\u5df2\u540c\u6b65"));
+    })
+    .catch(function(){ setDot("bad", T("offline \u2014 saved on this phone","\u79bb\u7ebf \u2014 \u5148\u5b58\u5728\u624b\u673a")); });
+}
+var pushT = null, pushing = false, again = false;
+function schedulePush(){ clearTimeout(pushT); pushT = setTimeout(push, 900); }
+function push(){
+  if(!D.dirty) return;
+  if(pushing){ again = true; return; }
+  var p = pw(); if(!p) return;
+  pushing = true; setDot("busy", T("saving\u2026","\u4fdd\u5b58\u4e2d\u2026"));
+  var sheets = {}; sheets[TAB] = [COLS.slice()].concat(D.rows);
+  fetch(API, {method:"POST", redirect:"follow", headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify({list:LIST, password:p, baseRevision:D.rev||0,
+                          by: localStorage.getItem(LS_BY)||"", sheets:sheets})})
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      pushing = false;
+      if(res && res.error){
+        if(/password/i.test(res.error)){ localStorage.removeItem(LS_PW); setDot("bad", T("wrong password","\u5bc6\u7801\u4e0d\u5bf9")); return; }
+        if(/revision|conflict|stale/i.test(res.error)){ setDot("busy", T("someone else edited \u2014 refreshing","\u522b\u4eba\u6539\u8fc7 \u2014 \u91cd\u65b0\u62c9\u53d6")); pull(); return; }
+        setDot("bad", res.error.slice(0,40)); return;
+      }
+      D.rev = Number(res && res.revision) || D.rev; D.dirty = false; saveQuiet();
+      setDot("ok", T("saved \u00b7 everyone sees it","\u5df2\u4fdd\u5b58 \u00b7 \u5927\u5bb6\u90fd\u770b\u5f97\u5230"));
+      if(again){ again = false; D.dirty = true; schedulePush(); }
+    })
+    .catch(function(){ pushing = false; setDot("bad", T("offline \u2014 will retry","\u79bb\u7ebf \u2014 \u4f1a\u91cd\u8bd5")); });
+}
+
+/* ---------- chrome ---------- */
+function applyLang(){
+  document.querySelectorAll("[data-zh]").forEach(function(el){
+    if(!el.hasAttribute("data-en")) el.setAttribute("data-en", el.innerHTML);
+    el.innerHTML = zh() ? el.getAttribute("data-zh") : el.getAttribute("data-en");
+  });
+  document.getElementById("lang").textContent = zh() ? "EN" : "\u4e2d\u6587";
+  document.documentElement.lang = zh() ? "zh" : "en";
+  render();
+}
+document.getElementById("lang").addEventListener("click", function(){
+  LANG = zh() ? "en" : "zh"; try{ localStorage.setItem("chengduMealsLang", LANG); }catch(e){} applyLang();
+});
+try{ if(localStorage.getItem("chengduMealsLang") === "zh") LANG = "zh"; }catch(e){}
+function theme(t){
+  if(t === "dark") document.documentElement.setAttribute("data-theme","dark");
+  else document.documentElement.removeAttribute("data-theme");
+  document.getElementById("theme").textContent = (t === "dark") ? "\u25d1" : "\u25d0";
+}
+var sv = "light"; try{ if(localStorage.getItem("chengduMealsTheme") === "dark") sv = "dark"; }catch(e){}
+theme(sv);
+document.getElementById("theme").addEventListener("click", function(){
+  var n = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  try{ localStorage.setItem("chengduMealsTheme", n); }catch(e){} theme(n);
+});
+window.addEventListener("online", function(){ if(D.dirty) push(); else pull(); });
+
+load(); applyLang(); pull();
+setInterval(function(){ if(!D.dirty) pull(); }, 60000);
+</script>
+</body></html>
